@@ -815,6 +815,14 @@
             <button type="button" class="btn btn-emerald" id="dispatchOrderBtn">DISPATCH &amp; LOG ORDER</button>
             <button type="button" class="btn btn-cyan" id="smsOrderBtn">SEND VIA SMS</button>
           </div>
+
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+            <label class="form-label" for="incomingSmsReplyInput">Log Incoming Subordinate SMS / Radio Reply</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="text" id="incomingSmsReplyInput" class="field-input" placeholder="Paste real SMS reply from officer/QRT..." />
+              <button type="button" class="btn btn-emerald btn-sm" id="logIncomingReplyBtn" style="flex-shrink: 0;">LOG REPLY</button>
+            </div>
+          </div>
         </div>
 
         <!-- Live Color-Coded Active Command & QRT Log -->
@@ -843,15 +851,21 @@
       <!-- Optional KM 5D Doctrine Engine Key Setup Drawer -->
       <div class="tac-card" id="km5dKeyDrawer" style="display: none; border-color: var(--violet);">
         <div class="card-top">
-          <div class="card-heading" style="color: #c4b5fd;">KM 5D Doctrine Engine Configuration (Optional)</div>
-          <button type="button" class="btn btn-emerald btn-sm" id="saveKm5dKeyBtn">Save Engine Key</button>
+          <div class="card-heading" style="color: #c4b5fd;">KM 5D Doctrine Engine Configuration</div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn btn-cyan btn-sm" id="testKm5dEngineBtn">Test Engine Connection</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="saveKm5dKeyBtn">Save Engine Key</button>
+          </div>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-          The built-in <strong>Local Pixel &amp; Luminance Terrain Scanner</strong> works 100% offline with zero configuration. If you hold an authorized <strong>KM 5D Doctrine Engine</strong> access key, enter it below to store locally for enhanced tactical photo telemetry.
+          Enter your authorized <strong>KM 5D Doctrine Engine</strong> key below (stored locally on this device). When online, captured frames are analyzed directly by the live KM 5D Vision Engine; when offline, the built-in Local Pixel Scanner runs automatically.
         </p>
-        <div class="form-group" style="margin-bottom: 0;">
+        <div class="form-group" style="margin-bottom: 8px;">
           <label class="form-label" for="km5dEngineKeyInput">KM 5D Doctrine Engine Key (Stored Locally)</label>
-          <input type="password" id="km5dEngineKeyInput" class="field-input mono" placeholder="Enter KM 5D Engine key (optional)..." />
+          <input type="password" id="km5dEngineKeyInput" class="field-input mono" placeholder="Paste KM 5D Doctrine Engine key..." />
+        </div>
+        <div id="km5dTestStatus" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary);">
+          Status: Ready — Save key and tap Test Engine Connection to verify live link.
         </div>
       </div>
 
@@ -860,7 +874,7 @@
         <div class="tac-card">
           <div class="card-top">
             <div class="card-heading" style="color: #67e8f9;">1. Live Camera &amp; Terrain Capture</div>
-            <button type="button" class="btn btn-slate btn-sm" id="loadSampleTerrainBtn">Sample Ridge Scan</button>
+            <button type="button" class="btn btn-slate btn-sm" id="loadSampleTerrainBtn">Sample Field Terrain</button>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
@@ -1491,8 +1505,28 @@
         showToast('Command log cleared');
       });
 
+      document.getElementById('logIncomingReplyBtn').addEventListener('click', () => {
+        const txt = document.getElementById('incomingSmsReplyInput').value.trim();
+        if (!txt) {
+          showToast('Paste an incoming SMS or radio reply first');
+          return;
+        }
+        const targetVal = document.getElementById('orderRecipient').value;
+        const unit = units.find(x => x.id === targetVal);
+        const senderLabel = unit ? `${unit.callsign} (${unit.title})` : 'SUBORDINATE ELEMENT';
+        if (unit) {
+          unit.status = `SMS REPLY LOGGED • ${nowStamp()}`;
+          Storage.set('km5d_units_v1', units);
+          const bar = document.getElementById(`ustatus-${unit.id}`);
+          if (bar) bar.textContent = unit.status;
+        }
+        pushFeed('ack', `${senderLabel} → COMMANDER [VERIFIED REPLY]`, txt);
+        document.getElementById('incomingSmsReplyInput').value = '';
+        showToast(`Logged reply from ${senderLabel}`);
+      });
+
       // ====================================================================
-      // TAB 2: KM 5D TERRAIN (CAMERA, LOCAL PIXEL ANALYZER & GOOGLE MAPS)
+      // TAB 2: KM 5D TERRAIN (LIVE VISION ENGINE + OFFLINE PIXEL FALLBACK)
       // ====================================================================
       const videoEl = document.getElementById('liveCamVideo');
       const tCanvas = document.getElementById('terrainCanvas');
@@ -1505,13 +1539,175 @@
         d.style.display = d.style.display === 'none' ? 'block' : 'none';
       });
 
-      document.getElementById('km5dEngineKeyInput').value = Storage.get('km5d_engine_key', '');
+      const savedKey = Storage.get('km5d_engine_key', '');
+      document.getElementById('km5dEngineKeyInput').value = savedKey;
+      if (savedKey) document.getElementById('tMode').textContent = 'KM 5D+';
+
       document.getElementById('saveKm5dKeyBtn').addEventListener('click', () => {
         const k = document.getElementById('km5dEngineKeyInput').value.trim();
         Storage.set('km5d_engine_key', k);
-        document.getElementById('km5dKeyDrawer').style.display = 'none';
-        document.getElementById('tMode').textContent = k ? 'KM 5D KEY' : 'LOCAL 5D';
-        showToast(k ? 'KM 5D Doctrine Engine key saved locally' : 'Using Offline Local 5D Engine');
+        document.getElementById('tMode').textContent = k ? 'KM 5D+' : 'LOCAL 5D';
+        document.getElementById('km5dTestStatus').style.color = k ? '#67e8f9' : '#94a3b8';
+        document.getElementById('km5dTestStatus').textContent = k
+          ? 'Key saved locally. Tap Test Engine Connection to verify live link.'
+          : 'Key cleared — Using Offline Local Pixel Scanner.';
+        showToast(k ? 'KM 5D Doctrine Engine key saved' : 'Using Offline Local 5D Engine');
+      });
+
+      // Compress image from tCanvas onto an offscreen canvas (max 800px, JPEG 0.75)
+      function getCompressedBase64Jpeg() {
+        const maxW = 800;
+        const scale = Math.min(1, maxW / tCanvas.width);
+        const off = document.createElement('canvas');
+        off.width = Math.round(tCanvas.width * scale);
+        off.height = Math.round(tCanvas.height * scale);
+        const octx = off.getContext('2d');
+        octx.drawImage(tCanvas, 0, 0, off.width, off.height);
+        const dataUrl = off.toDataURL('image/jpeg', 0.75);
+        return {
+          dataUrl,
+          rawBase64: dataUrl.split(',')[1]
+        };
+      }
+
+      // Live Vision Endpoint Caller (KM 5D Doctrine Framing)
+      async function queryLiveKm5dVision(apiKey, base64Obj, isPingTest) {
+        const cleanKey = (apiKey || '').trim();
+        if (!cleanKey) throw new Error('No Key Saved');
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw new Error('Device Offline');
+        }
+
+        const systemInstruction =
+          'You are a tactical terrain and environment reconnaissance analyst applying KM 5D Doctrine (Detect, Deter, Deny, Deliver, Destroy). ' +
+          'Inspect the ACTUAL objects, structures, room interior, vegetation, slopes, roads, or terrain visible in the provided photograph. ' +
+          'Do NOT invent mountains or forests if the image shows an indoor room, street, or building—describe what is genuinely visible in the frame and evaluate its tactical implications. ' +
+          'Respond strictly in valid JSON with exact keys: "advantages", "cover", "emplacements", "km5d". Each value must be a concise, actionable 2-3 sentence tactical assessment.';
+
+        if (cleanKey.startsWith('gsk_')) {
+          const messages = isPingTest
+            ? [{ role: 'user', content: 'Reply with exact word: READY' }]
+            : [
+                { role: 'system', content: systemInstruction },
+                {
+                  role: 'user',
+                  content: [
+                    { type: 'text', text: 'Analyze this captured frame under KM 5D Doctrine. Return strictly JSON with keys advantages, cover, emplacements, km5d.' },
+                    { type: 'image_url', image_url: { url: base64Obj.dataUrl } }
+                  ]
+                }
+              ];
+
+          const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${cleanKey}`
+            },
+            body: JSON.stringify({
+              model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+              messages,
+              temperature: 0.25,
+              max_tokens: isPingTest ? 16 : 650
+            })
+          });
+
+          if (!resp.ok) {
+            let errDetail = `HTTP ${resp.status}`;
+            try {
+              const errJson = await resp.json();
+              if (errJson && errJson.error && errJson.error.message) {
+                errDetail += `: ${errJson.error.message.slice(0, 60)}`;
+              }
+            } catch (e) {}
+            throw new Error(errDetail);
+          }
+
+          const data = await resp.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          if (isPingTest) return { ok: true };
+          return parseVisionJson(content);
+        }
+
+        if (cleanKey.startsWith('AIza')) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const parts = isPingTest
+            ? [{ text: 'Reply with exact word: READY' }]
+            : [
+                { text: `${systemInstruction}\nAnalyze this image and return strictly JSON with keys advantages, cover, emplacements, km5d.` },
+                { inlineData: { mimeType: 'image/jpeg', data: base64Obj.rawBase64 } }
+              ];
+
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: isPingTest ? 16 : 650 }
+            })
+          });
+
+          if (!resp.ok) {
+            let errDetail = `HTTP ${resp.status}`;
+            try {
+              const errJson = await resp.json();
+              if (errJson && errJson.error && errJson.error.message) {
+                errDetail += `: ${errJson.error.message.slice(0, 60)}`;
+              }
+            } catch (e) {}
+            throw new Error(errDetail);
+          }
+
+          const data = await resp.json();
+          const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (isPingTest) return { ok: true };
+          return parseVisionJson(content);
+        }
+
+        throw new Error('Unrecognized Key Format');
+      }
+
+      function parseVisionJson(rawText) {
+        const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start !== -1 && end !== -1) {
+          const parsed = JSON.parse(cleaned.slice(start, end + 1));
+          return {
+            advantages: parsed.advantages || 'Environment assessed.',
+            cover: parsed.cover || 'Cover and concealment evaluated.',
+            emplacements: parsed.emplacements || 'Blind spots and potential threat angles mapped.',
+            km5d: parsed.km5d || 'Detect, Deter, Deny, Deliver, Destroy posture staged.'
+          };
+        }
+        return {
+          advantages: cleaned.slice(0, 220),
+          cover: 'See primary live KM 5D assessment above.',
+          emplacements: 'Inspect shadow pockets, doorways/apertures, and high angles.',
+          km5d: 'DETECT: Maintain optical watch. DETER: Hold overwatch. DENY: Avoid exposed silhouettes. DELIVER/DESTROY: Engage from hard cover.'
+        };
+      }
+
+      // 1-Tap Test Engine Connection button
+      document.getElementById('testKm5dEngineBtn').addEventListener('click', async () => {
+        const keyInput = document.getElementById('km5dEngineKeyInput').value.trim();
+        if (keyInput) Storage.set('km5d_engine_key', keyInput);
+        const activeKey = Storage.get('km5d_engine_key', '');
+        const statusEl = document.getElementById('km5dTestStatus');
+        statusEl.style.color = '#fcd34d';
+        statusEl.textContent = 'Testing live KM 5D Doctrine Engine connection...';
+
+        try {
+          await queryLiveKm5dVision(activeKey, null, true);
+          statusEl.style.color = '#6ee7b7';
+          statusEl.textContent = 'ENGINE CONNECTED (LIVE KM 5D VISION READY)';
+          document.getElementById('tMode').textContent = 'LIVE 5D';
+          showToast('Live KM 5D Vision Engine connected');
+        } catch (err) {
+          statusEl.style.color = '#fca5a5';
+          statusEl.textContent = `CONNECTION FAILED (${err.message || 'Network/CORS Blocked'})`;
+          showToast(`Engine test failed: ${err.message}`);
+        }
       });
 
       document.getElementById('startCameraBtn').addEventListener('click', async () => {
@@ -1530,7 +1726,43 @@
         }
       });
 
-      function analyzeTerrainCanvas(label) {
+      function renderTerrainCards(label, sourceMode, isLive, fallbackReason, sections) {
+        const badgeEl = document.getElementById('terrainStatusTag');
+        if (isLive) {
+          badgeEl.className = 'tag tag-emerald';
+          badgeEl.style.boxShadow = '0 0 12px rgba(16, 185, 129, 0.45)';
+          badgeEl.textContent = 'LIVE KM 5D VISION ENGINE';
+          document.getElementById('tMode').textContent = 'LIVE 5D';
+        } else {
+          badgeEl.className = 'tag tag-amber';
+          badgeEl.style.boxShadow = 'none';
+          badgeEl.textContent = `OFFLINE PIXEL FALLBACK (Reason: ${fallbackReason})`;
+          document.getElementById('tMode').textContent = 'PIXEL 5D';
+        }
+
+        document.getElementById('terrainCardsOutput').innerHTML = `
+          <div class="intel-block">
+            <div class="intel-block-title" style="color: #67e8f9;">1. Terrain / Environment Advantages &amp; Disadvantages (${label})</div>
+            <div class="intel-block-body">${sections.advantages}</div>
+          </div>
+          <div class="intel-block tasking">
+            <div class="intel-block-title" style="color: #6ee7b7;">2. Cover, Concealment &amp; Camouflage</div>
+            <div class="intel-block-body">${sections.cover}</div>
+          </div>
+          <div class="intel-block deception">
+            <div class="intel-block-title" style="color: #fca5a5;">3. Possible Enemy Emplacements &amp; Ambush / Blind-Spot Zones</div>
+            <div class="intel-block-body">${sections.emplacements}</div>
+          </div>
+          <div class="intel-block gaps">
+            <div class="intel-block-title" style="color: #c4b5fd;">4. KM 5D Tactical Prescription &amp; Ingress / Egress</div>
+            <div class="intel-block-body">${sections.km5d}</div>
+          </div>
+        `;
+
+        latestTerrainReportText = `[${sourceMode} | ${label}] ${sections.emplacements} ${sections.km5d}`;
+      }
+
+      async function analyzeTerrainCanvas(label) {
         const w = tCanvas.width;
         const h = tCanvas.height;
         const px = tCtx.getImageData(0, 0, w, h).data;
@@ -1555,9 +1787,32 @@
         document.getElementById('tLum').textContent = `${avgLum}/255`;
         document.getElementById('tCon').textContent = `${contrast}`;
         document.getElementById('tVeg').textContent = `${vegPct}%V / ${earthPct}%E`;
-        const hasKey = Boolean(Storage.get('km5d_engine_key', ''));
-        document.getElementById('tMode').textContent = hasKey ? 'KM 5D+' : 'LOCAL 5D';
 
+        const savedEngineKey = Storage.get('km5d_engine_key', '').trim();
+        const badgeEl = document.getElementById('terrainStatusTag');
+        badgeEl.className = 'tag tag-violet';
+        badgeEl.textContent = 'ANALYZING FRAME...';
+
+        if (savedEngineKey) {
+          try {
+            const compressed = getCompressedBase64Jpeg();
+            const liveSections = await queryLiveKm5dVision(savedEngineKey, compressed, false);
+            renderTerrainCards(label, 'LIVE KM 5D VISION ENGINE', true, '', liveSections);
+            showToast('Live KM 5D Vision analysis complete');
+            return;
+          } catch (err) {
+            const reason = err && err.message ? err.message : 'Network/API Error';
+            runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, reason);
+            showToast(`Fallback to local pixel scan (${reason})`);
+            return;
+          }
+        }
+
+        runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, 'No Key Saved');
+        showToast('Offline pixel terrain scan complete');
+      }
+
+      function runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, reason) {
         const advText = contrast > 125
           ? 'Advantage: High relief contrast indicates pronounced folds, boulders, and dead ground usable for masked lateral bounds. Disadvantage: Deep shadow pockets create blind spots for ambushers.'
           : 'Advantage: Open sightlines allow early visual detection across foreground. Disadvantage: Limited natural defilade; high skyline exposure risk during daylight movement.';
@@ -1568,28 +1823,12 @@
 
         const km5dText = 'DETECT: Task S&R eyes onto upper crest & dead-ground gully. DETER: Establish marksman overwatch before moving main body. DENY: Avoid skyline silhouettes and canalized tracks. DELIVER: Suppress suspected firing slits from flank defilade if contacted. DESTROY: Clear hostile strongpoints via coordinated flank assault. INGRESS/EGRESS: Use masked lateral fold for ingress; designate rear covered gully as primary egress RV.';
 
-        document.getElementById('terrainCardsOutput').innerHTML = `
-          <div class="intel-block">
-            <div class="intel-block-title" style="color: #67e8f9;">1. Terrain Advantages &amp; Disadvantages (${label})</div>
-            <div class="intel-block-body">${advText}</div>
-          </div>
-          <div class="intel-block tasking">
-            <div class="intel-block-title" style="color: #6ee7b7;">2. Cover, Concealment &amp; Camouflage</div>
-            <div class="intel-block-body">${coverText}</div>
-          </div>
-          <div class="intel-block deception">
-            <div class="intel-block-title" style="color: #fca5a5;">3. Possible Enemy Emplacements &amp; Ambush Zones</div>
-            <div class="intel-block-body">${emplacementText}</div>
-          </div>
-          <div class="intel-block gaps">
-            <div class="intel-block-title" style="color: #c4b5fd;">4. KM 5D Prescription &amp; Ingress / Egress</div>
-            <div class="intel-block-body">${km5dText}</div>
-          </div>
-        `;
-
-        document.getElementById('terrainStatusTag').textContent = 'KM 5D SCANNED';
-        latestTerrainReportText = `[Terrain Scan: ${label} | Lum:${avgLum} Con:${contrast} Veg:${vegPct}%] ${emplacementText} ${km5dText}`;
-        showToast('KM 5D terrain analysis complete');
+        renderTerrainCards(label, `OFFLINE PIXEL FALLBACK (${reason})`, false, reason, {
+          advantages: advText,
+          cover: coverText,
+          emplacements: emplacementText,
+          km5d: km5dText
+        });
       }
 
       document.getElementById('captureFrameBtn').addEventListener('click', () => {
