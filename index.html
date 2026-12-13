@@ -716,10 +716,10 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">COMMAND CONSOLE — KM 5D DOCTRINE EDITION</div>
-          <div class="brand-sub">
-            <span class="live-dot"></span>
-            <span id="statusBannerText">KM 5D ACTIVE • STANDALONE TACTICAL SUITE</span>
+          <div style="display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 8px;">
+            <button type="button" class="btn btn-violet" id="runIntelFusionBtn">RUN KM 5D &amp; GAP ANALYSIS</button>
+            <button type="button" class="btn btn-emerald" id="pushGapsToSnrBtn">Push Gap Taskings →</button>
+            <button type="button" class="btn btn-slate" id="copyGapReportBtn">Copy Gap Report</button>
           </div>
         </div>
       </div>
@@ -1605,12 +1605,306 @@
               'Authorization': `Bearer ${cleanKey}`
             },
             body: JSON.stringify({
-              model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+              model: 'qwen/qwen3.8-27b',
               messages,
               temperature: 0.25,
               max_tokens: isPingTest ? 16 : 650
             })
           });
+// ... existing code ... -->
+      // ====================================================================
+      // TAB 4: 5D & BOS INTEL (COUNTER-DECEPTION, PIRs & TASKING ELEMENTS)
+      // ====================================================================
+      let generatedGapOrdersText = '';
+      let fullCopyableGapReport = '';
+
+      document.getElementById('loadSampleSourceBtn').addEventListener('click', () => {
+        document.getElementById('intelReportType').value = 'Source Report (HUMINT)';
+        document.getElementById('intelCorroboration').value = 'Single Unverified Source';
+        document.getElementById('rawIntelTextarea').value =
+          'Local village informant claims all armed fighters withdrew completely from Northern Ridge and Saddle Village last night, leaving the main valley track completely empty and safe for immediate vehicle entry.';
+        showToast('Sample Source Report loaded');
+      });
+
+      document.getElementById('loadSampleReconBtn').addEventListener('click', () => {
+        document.getElementById('intelReportType').value = 'Reconnaissance Report (RECCE)';
+        document.getElementById('intelCorroboration').value = 'Technical / Visual Confirmed';
+        document.getElementById('rawIntelTextarea').value =
+          'S&R forward optic team observed 10-14 armed personnel carrying RPG-7 and LMG moving along eastern nallah toward culvert choke point at 0410 hrs. Freshly disturbed soil noted near bridge abutment; no radio chatter intercepted.';
+        showToast('Sample Recon Report loaded');
+      });
+
+      document.getElementById('loadSampleFieldBtn').addEventListener('click', () => {
+        document.getElementById('intelReportType').value = 'Field Report (PATROL / SITREP)';
+        document.getElementById('intelCorroboration').value = 'Two Independent Sources';
+        document.getElementById('rawIntelTextarea').value =
+          'Patrol Alpha heard quadcopter drone overhead at 0245 hrs followed by two brief burst transmissions from opposite tree line. Footprints of 6-8 men tracked into dense scrub gully; heavy weapon status and flank overwatch unknown.';
+        showToast('Sample Field Report loaded');
+      });
+
+      async function queryLiveKm5dIntel(apiKey, repType, corrob, rawText) {
+        const cleanKey = (apiKey || '').trim();
+        if (!cleanKey) throw new Error('No Key Saved');
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw new Error('Device Offline');
+        }
+
+        const prompt =
+          'You are a Special Forces intelligence fusion officer applying KM 5D Doctrine (Detect, Deter, Deny, Deliver, Destroy). ' +
+          'Never take incoming field reports at face value; evaluate enemy deception, lures, feints, and blind spots. ' +
+          `Report Type: ${repType} | Corroboration: ${corrob}\nRaw Report: "${rawText}"\n` +
+          'Return strictly valid JSON with exact keys: ' +
+          '"deceptionRisk" (short status label), "deceptionBody" (2-3 sentences), "intentSummary" (2 sentences), "mlcoa" (1-2 sentences), ' +
+          '"pirs" (array of 4-5 concise Priority Intelligence Requirement strings), ' +
+          '"taskings" (array of 4 specific collection tasking strings assigning S&R Detachments, Tech/EW/Drone Overwatch, Lt Col 2/HUMINT, and Major 1-3 Wings), ' +
+          '"matrix5d" (object with keys detect, deter, deny, deliver, destroy), ' +
+          '"revMatrix5d" (object with keys detect, deter, deny, deliver, destroy), ' +
+          '"bos" (object with keys intel, maneuver, fireSupport, mobility, c2, css).';
+
+        if (cleanKey.startsWith('gsk_')) {
+          const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${cleanKey}`
+            },
+            body: JSON.stringify({
+              model: 'openai/gpt-oss-120b',
+              messages: [{ role: 'user', content: prompt }],
+              temperature: 0.25,
+              max_tokens: 1100
+            })
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          const cleaned = content.replace(/```json/gi, '').replace(/```/g, '').trim();
+          return JSON.parse(cleaned.slice(cleaned.indexOf('{'), cleaned.lastIndexOf('}') + 1));
+        }
+
+        if (cleanKey.startsWith('AIza')) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: 1100 }
+            })
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = content.replace(/```json/gi, '').replace(/```/g, '').trim();
+          return JSON.parse(cleaned.slice(cleaned.indexOf('{'), cleaned.lastIndexOf('}') + 1));
+        }
+
+        throw new Error('Unrecognized Key');
+      }
+
+      document.getElementById('runIntelFusionBtn').addEventListener('click', async () => {
+        const repType = document.getElementById('intelReportType').value;
+        const corrob = document.getElementById('intelCorroboration').value;
+        const raw = document.getElementById('rawIntelTextarea').value.trim();
+
+        if (!raw) {
+          showToast('Enter or load an intelligence report first');
+          return;
+        }
+
+        const badgeEl = document.getElementById('deceptionRiskBadge');
+        badgeEl.className = 'tag tag-violet';
+        badgeEl.textContent = 'FUSING INTEL...';
+
+        const savedEngineKey = Storage.get('km5d_engine_key', '').trim();
+        let liveIntel = null;
+        let engineLabel = 'LOCAL KM 5D RULE ENGINE';
+
+        if (savedEngineKey) {
+          try {
+            liveIntel = await queryLiveKm5dIntel(savedEngineKey, repType, corrob, raw);
+            engineLabel = 'LIVE KM 5D FUSION ENGINE';
+          } catch (e) {
+            liveIntel = null;
+          }
+        }
+
+        const low = raw.toLowerCase();
+        const claimsEmptyOrSafe = /(withdrew|empty|vacated|completely safe|no enemy|clear for immediate|abandoned)/.test(low);
+        const isSingleSource = corrob === 'Single Unverified Source' || repType.includes('HUMINT');
+        const hasHeavyWpn = /(rpg|lmg|hmg|mortar|sniper|ied|mine|disturbed soil|culvert)/.test(low);
+        const hasUavOrEw = /(drone|quadcopter|uav|burst|radio|jam|signal|chatter)/.test(low);
+
+        // 1. Counter-Deception & Skepticism Assessment
+        let deceptionRisk = liveIntel?.deceptionRisk || 'MODERATE — VERIFY BEFORE COMMITTING';
+        let deceptionBadgeClass = 'tag tag-amber';
+        let deceptionBody = liveIntel?.deceptionBody || '';
+
+        if (!liveIntel) {
+          if (claimsEmptyOrSafe && isSingleSource) {
+            deceptionRisk = 'CRITICAL DECEPTION ALERT — PROBABLE BAIT / LURE';
+            deceptionBadgeClass = 'tag tag-crimson';
+            deceptionBody = '<strong>DO NOT TAKE AT FACE VALUE:</strong> Single-source HUMINT claiming a sector is "completely empty/safe" is a classic enemy baiting tactic designed to draw forces into a pre-sighted L-shaped ambush, IED-mined track, or reverse-slope kill zone. Assume stay-behind observers and concealed firing positions remain active until physically cleared.';
+          } else if (isSingleSource) {
+            deceptionRisk = 'HIGH SKEPTICISM — UNCORROBORATED REPORT';
+            deceptionBadgeClass = 'tag tag-crimson';
+            deceptionBody = '<strong>DO NOT TAKE AT FACE VALUE:</strong> Report relies on a single uncorroborated source. High risk of planted rumor, exaggerated strength, or deliberate diversion away from the enemy\'s true main effort. Cross-check with technical/optical S&R before altering tactical posture.';
+          } else if (hasUavOrEw && !hasHeavyWpn) {
+            deceptionRisk = 'ELEVATED — POSSIBLE FEINT / SENSOR PROBE';
+            deceptionBadgeClass = 'tag tag-amber';
+            deceptionBody = '<strong>CAUTION — POTENTIAL FEINT:</strong> Enemy drone/burst activity without visible heavy weapons may be a decoy probe to make friendly forces reveal air-defense or QRT positions while the main assault element maneuvers silently on an unguarded flank.';
+          } else {
+            deceptionRisk = 'GUARDED — CORROBORATE REVERSE SLOPE';
+            deceptionBadgeClass = 'tag tag-amber';
+            deceptionBody = '<strong>VERIFY BLIND SPOTS:</strong> Even with visual/multi-source confirmation, assume enemy depth elements, mines/IEDs, and flank cut-off groups are concealed outside current sensor line-of-sight.';
+          }
+        } else {
+          deceptionBadgeClass = /critical|high|lure|bait/i.test(deceptionRisk) ? 'tag tag-crimson' : 'tag tag-amber';
+        }
+
+        badgeEl.className = deceptionBadgeClass;
+        badgeEl.textContent = `${deceptionRisk} [${engineLabel}]`;
+
+        // 2. Known Enemy Intent & Most Likely COA
+        const intentSummary = liveIntel?.intentSummary || (claimsEmptyOrSafe
+          ? 'Suspected deception/lure operation intended to induce hasty, unguarded friendly movement along a canalized track into a prepared ambush.'
+          : hasHeavyWpn
+            ? 'Deliberate choke-point ambush and area denial using RPG/LMG direct fires combined with suspected culvert/track IED initiation.'
+            : 'Covert reconnaissance-in-force, pattern-of-life mapping via UAS/spotters, and preparation for night infiltration.');
+
+        const mlcoa = liveIntel?.mlcoa || 'MLCOA: Enemy maintains concealed observation on primary approaches, triggers standoff/IED contact if friendly forces enter canalized terrain, and exfiltrates along dead-ground gullies.';
+
+        // 3. Missing Information Gaps (PIRs)
+        const pirList = Array.isArray(liveIntel?.pirs) && liveIntel.pirs.length ? liveIntel.pirs : [
+          '<strong>PIR-1 (Reverse-Slope & Depth):</strong> Exact strength, weapons, and disposition of any stay-behind or reserve element concealed behind the ridge crest or inside the scrub gully.',
+          '<strong>PIR-2 (Counter-Mobility / IEDs):</strong> Physical verification of culverts, bridge abutments, and narrow track funnels for command-wire/pressure IEDs or booby traps.',
+          '<strong>PIR-3 (Source Motives & Corroboration):</strong> Independent verification of informant reliability, dual-agent risk, or planted deception indicators.',
+          '<strong>PIR-4 (EW / UAS & Night Vision):</strong> Whether the enemy possesses thermal/night-vision optics, drone spotter relays, or artillery/mortar forward observers.',
+          '<strong>PIR-5 (Flank Reinforcement & Egress):</strong> Identification of enemy reinforcement lanes and withdrawal corridors on the unguarded flanks.'
+        ];
+
+        // 4. Tasking Elements Action Plan (How to Task)
+        const taskingPlan = Array.isArray(liveIntel?.taskings) && liveIntel.taskings.length ? liveIntel.taskings : [
+          '<strong>S&amp;R Detachments (S&amp;R Team 1 &amp; 2):</strong> Task via covert flank ingress to establish two-angle optical/thermal overwatch on the reverse slope and inspect culverts/choke points from standoff distance without silhouette exposure.',
+          '<strong>Technical / EW &amp; Drone Overwatch:</strong> Task mini-UAV/thermal sweep over dead-ground gullies and conduct passive RF direction-finding to geolocate burst transmitters and drone controllers.',
+          '<strong>Lieutenant Colonel 2 &amp; HUMINT Handlers:</strong> Cross-interrogate source timeline, test consistency against prior pattern-of-life logs, and check for coercion or enemy deception handlers.',
+          '<strong>Major 1–3 Wing Overwatch:</strong> Position Major 3 support weapons in defilade overwatch covering S&R teams while Major 1 &amp; Major 2 hold covered assault/flanking readiness outside the suspected kill zone.'
+        ];
+
+        generatedGapOrdersText = `INTEL GAP COLLECTION (${repType}): ${taskingPlan.map(t => t.replace(/<[^>]+>/g, '')).join(' | ')}`;
+        fullCopyableGapReport =
+          `=== KM 5D INTELLIGENCE & PIR GAP REPORT [${nowStamp()}] ===\n` +
+          `SOURCE: ${repType} (${corrob}) | ENGINE: ${engineLabel}\n` +
+          `DECEPTION CHECK: ${deceptionRisk}\n${deceptionBody.replace(/<[^>]+>/g, '')}\n\n` +
+          `KNOWN ENEMY INTENT: ${intentSummary}\n${mlcoa}\n\n` +
+          `MISSING INFORMATION GAPS (PIRs):\n${pirList.map(p => '- ' + p.replace(/<[^>]+>/g, '')).join('\n')}\n\n` +
+          `TASKING ELEMENTS ACTION PLAN:\n${taskingPlan.map(t => '- ' + t.replace(/<[^>]+>/g, '')).join('\n')}`;
+
+        // 5. 5D & Reverse 5D Matrices
+        const matrix5D = liveIntel?.matrix5d || {
+          detect: 'Deploy multi-angle S&R optics, thermal sensors, and passive RF scanning onto blind spots and reverse slopes.',
+          deter: 'Mask friendly main-body strength while projecting unpredictable patrol timings and active sniper overwatch.',
+          deny: 'Refuse canalized tracks/baited routes; deny enemy drone/spotter observation via strict light, noise, and RF silence.',
+          deliver: 'If contact occurs, deliver synchronized indirect fire and flank suppression onto confirmed enemy firing positions.',
+          destroy: 'Fix hostile ambush element with base-of-fire and destroy via coordinated SF flank assault cutting off egress.'
+        };
+
+        const revMatrix5D = liveIntel?.revMatrix5d || {
+          detect: 'Enemy spotters/UAVs watching predictable tracks, skylines, and vehicle dust signatures.',
+          deter: 'Enemy using IED rumors or standoff sniper fire to stall friendly tempo and force hesitation.',
+          deny: 'Enemy attempting to canalize friendly movement into mined gullies and block high-ground observation.',
+          deliver: 'Enemy aiming to deliver sudden, concentrated RPG/LMG/IED burst fire in a pre-sighted kill zone.',
+          destroy: 'Enemy intent to isolate a lead patrol element before QRT reinforcement can link up.'
+        };
+
+        // 6. BOS Assessment
+        const bosData = liveIntel?.bos || {
+          intel: `Corroboration: ${corrob}. High intelligence gap on reverse-slope strength and RF/UAS control.`,
+          maneuver: 'Avoid direct frontal/track entry; maneuver strictly via masked flank high ground after S&R clearance.',
+          fireSupport: hasHeavyWpn ? 'Enemy RPG/LMG/IED threat confirmed/suspected; pre-register friendly mortar/arty on suspected crests.' : 'Keep organic heavy weapons ready in overwatch.',
+          mobility: 'Treat all culverts, bridges, and narrow defiles as potentially mined until cleared by S&R/engineers.',
+          c2: 'Enforce burst/encrypted comms discipline; verify all subordinate reports against daily challenge/authentication.',
+          css: 'Maintain forward CASEVAC readiness and QRT Alpha/Bravo on 5-minute launch notice.'
+        };
+
+        document.getElementById('intelFusionOutput').innerHTML = `
+          <div class="intel-block deception">
+            <div class="intel-block-title" style="color: #fca5a5;">1. Counter-Deception &amp; Skepticism Assessment ("Do Not Take Face Value")</div>
+            <div class="intel-block-body">${deceptionBody}</div>
+          </div>
+
+          <div class="intel-block intent">
+            <div class="intel-block-title" style="color: #fcd34d;">2. Known Enemy Intent &amp; Most Likely COA</div>
+            <div class="intel-block-body"><strong>Assessed Intent:</strong> ${intentSummary}<br/><strong>${mlcoa}</strong></div>
+          </div>
+
+          <div class="intel-block gaps">
+            <div class="intel-block-title" style="color: #c4b5fd;">3. Missing Information Gaps (Priority Intelligence Requirements / PIRs)</div>
+            <div class="intel-block-body">${pirList.map(x => `• ${x}`).join('<br/>')}</div>
+          </div>
+
+          <div class="intel-block tasking">
+            <div class="intel-block-title" style="color: #6ee7b7;">4. Tasking Elements Action Plan (How to Task &amp; Close Gaps)</div>
+            <div class="intel-block-body">${taskingPlan.map(x => `• ${x}`).join('<br/>')}</div>
+          </div>
+
+          <div class="intel-block">
+            <div class="intel-block-title" style="color: #67e8f9;">5. KM 5D &amp; Reverse 5D Matrices (Detect • Deter • Deny • Deliver • Destroy)</div>
+            <div class="matrix-2col">
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DETECT</div><div class="m-cell-txt">${matrix5D.detect}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DETECT</div><div class="m-cell-txt">${revMatrix5D.detect}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DETER</div><div class="m-cell-txt">${matrix5D.deter}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DETER</div><div class="m-cell-txt">${revMatrix5D.deter}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DENY</div><div class="m-cell-txt">${matrix5D.deny}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DENY</div><div class="m-cell-txt">${revMatrix5D.deny}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DELIVER</div><div class="m-cell-txt">${matrix5D.deliver}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DELIVER</div><div class="m-cell-txt">${revMatrix5D.deliver}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DESTROY</div><div class="m-cell-txt">${matrix5D.destroy}</div></div>
+              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DESTROY</div><div class="m-cell-txt">${revMatrix5D.destroy}</div></div>
+            </div>
+          </div>
+
+          <div class="intel-block bos">
+            <div class="intel-block-title" style="color: #67e8f9;">6. BOS (Battlefield Operating Systems) Assessment</div>
+            <div class="matrix-2col">
+              <div class="m-cell"><div class="m-cell-head">INTELLIGENCE / ISR</div><div class="m-cell-txt">${bosData.intel}</div></div>
+              <div class="m-cell"><div class="m-cell-head">MANEUVER</div><div class="m-cell-txt">${bosData.maneuver}</div></div>
+              <div class="m-cell"><div class="m-cell-head">FIRE SUPPORT</div><div class="m-cell-txt">${bosData.fireSupport}</div></div>
+              <div class="m-cell"><div class="m-cell-head">MOBILITY / COUNTER-MOB</div><div class="m-cell-txt">${bosData.mobility}</div></div>
+              <div class="m-cell"><div class="m-cell-head">COMMAND &amp; CONTROL</div><div class="m-cell-txt">${bosData.c2}</div></div>
+              <div class="m-cell"><div class="m-cell-head">COMBAT SERVICE SUPPORT</div><div class="m-cell-txt">${bosData.css}</div></div>
+            </div>
+          </div>
+        `;
+
+        pushFeed('intel', `KM 5D FUSION (${repType})`, `Deception Check: ${deceptionRisk}. PIRs & Tasking Plan generated.`);
+        showToast('Complete 6-part KM 5D & PIR analysis ready');
+      });
+
+      document.getElementById('pushGapsToSnrBtn').addEventListener('click', () => {
+        if (!generatedGapOrdersText) {
+          showToast('Run KM 5D & Gap Analysis first');
+          return;
+        }
+        document.getElementById('snrTaskDetails').value = generatedGapOrdersText;
+        pushFeed('intel', 'PIR GAP TASKINGS → S&R & OFFICERS', generatedGapOrdersText);
+        activateTab('mod-snr');
+        showToast('Gap taskings pushed to S&R Tab & logged in Officers Net');
+      });
+
+      document.getElementById('copyGapReportBtn').addEventListener('click', () => {
+        if (!fullCopyableGapReport) {
+          showToast('Run KM 5D & Gap Analysis first');
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = fullCopyableGapReport;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Full PIR Gap & Tasking Report copied to clipboard');
+      });
 
           if (!resp.ok) {
             let errDetail = `HTTP ${resp.status}`;
