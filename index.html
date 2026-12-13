@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Command Console — KM 5D Doctrine Edition</title>
+  <title>VANGUARD FORWARD CERTAINTY — KM 5D DOCTRINE</title>
   <style>
     :root {
       --bg-base: #090e17;
@@ -77,16 +77,16 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.25));
-      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.28));
+      border: 1px solid rgba(16, 185, 129, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--emerald);
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
       flex-shrink: 0;
     }
 
@@ -94,7 +94,7 @@
       font-size: 1.02rem;
       font-weight: 900;
       letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #f8fafc 0%, #67e8f9 60%, #6ee7b7 100%);
+      background: linear-gradient(90deg, #f8fafc 0%, #67e8f9 55%, #6ee7b7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -116,6 +116,7 @@
       background: var(--emerald);
       box-shadow: 0 0 10px var(--emerald);
       animation: blink 1.8s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes blink {
@@ -170,7 +171,7 @@
       border-bottom: 1px solid var(--border-subtle);
       padding: 8px 12px;
       position: sticky;
-      top: 61px;
+      top: 63px;
       z-index: 40;
     }
 
@@ -239,7 +240,7 @@
     }
 
     @media (max-width: 780px) {
-      .pill-nav-bar { top: 98px; }
+      .pill-nav-bar { top: 100px; }
     }
 
     /* ========================================================================
@@ -272,7 +273,7 @@
       gap: 10px;
     }
 
-    .hero-title { font-size: 1.12rem; font-weight: 800; color: #f8fafc; }
+    .hero-title { font-size: 1.1rem; font-weight: 800; color: #f8fafc; }
     .hero-sub { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -300,7 +301,7 @@
     }
 
     .card-heading {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -373,8 +374,9 @@
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .btn:hover { filter: brightness(1.08); }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-sm { padding: 6px 10px; font-size: 0.73rem; }
     .btn-block { width: 100%; }
 
@@ -457,7 +459,7 @@
     .feed-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-secondary); margin-bottom: 3px; }
 
     /* ========================================================================
-       CAMERA & TERRAIN VISUALS
+       CAMERA, VIDEO & TERRAIN VISUALS
        ======================================================================== */
     .media-stage {
       background: #060a12;
@@ -483,6 +485,43 @@
       background: #070d19;
     }
 
+    .rec-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(239, 68, 68, 0.92);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+    }
+    .rec-badge.active { display: inline-flex; }
+
+    .frame-strip {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      background: #060a12;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .frame-strip.active { display: grid; }
+    .frame-thumb {
+      width: 100%;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--cyan);
+    }
+
     .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -498,10 +537,10 @@
       padding: 8px 10px;
     }
     .tele-lbl { font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary); text-transform: uppercase; }
-    .tele-val { font-size: 0.92rem; font-family: var(--font-mono); font-weight: 800; color: var(--cyan); margin-top: 2px; }
+    .tele-val { font-size: 0.88rem; font-family: var(--font-mono); font-weight: 800; color: var(--cyan); margin-top: 2px; }
 
     /* ========================================================================
-       INTELLIGENCE CARDS, MATRICES & CHECKLISTS
+       INTELLIGENCE CARDS, MATRICES & FLASHING S&R CLEARANCE BANNER
        ======================================================================== */
     .intel-stack { display: flex; flex-direction: column; gap: 10px; }
 
@@ -546,19 +585,89 @@
     .m-cell-txt { font-size: 0.8rem; color: var(--text-primary); }
 
     .verdict-banner {
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 12px;
       font-family: var(--font-mono);
       font-weight: 800;
-      font-size: 0.86rem;
-      text-align: center;
+      font-size: 0.84rem;
       margin-bottom: 12px;
-      border: 1px solid var(--amber);
+      border: 2px solid var(--amber);
       background: var(--amber-glow);
       color: #fcd34d;
+      transition: all 0.2s ease;
     }
-    .verdict-banner.go { border-color: var(--emerald); background: var(--emerald-glow); color: #6ee7b7; }
-    .verdict-banner.nogo { border-color: var(--crimson); background: var(--crimson-glow); color: #fca5a5; }
+    .verdict-banner.go {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    }
+    .verdict-banner.nogo {
+      border-color: var(--crimson);
+      background: rgba(239, 68, 68, 0.28);
+      color: #fecaca;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.5);
+      animation: pulseAlert 1.2s infinite;
+    }
+
+    /* Mode Switcher & Interactive Map Box for Grid + SALUTE Fusion */
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-input);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .mode-switch-btn {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-switch-btn.active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.26), rgba(16, 185, 129, 0.2));
+      border-color: var(--cyan);
+      color: #67e8f9;
+      box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+    }
+
+    .map-preview-frame {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      display: block;
+      background: #070d19;
+    }
+
+    .salute-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.72rem;
+      margin-right: 5px;
+    }
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
+    }
 
     .check-stack { display: flex; flex-direction: column; gap: 8px; }
     .chk-row {
@@ -710,16 +819,16 @@
     <div class="header-inner">
       <div class="brand-cluster">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="M12 2L4 6v6c0 5.5 3.4 10.2 8 12 4.6-1.8 8-6.5 8-12V6l-8-4z"/>
-            <circle cx="12" cy="11" r="2.5"/>
+            <path d="M9 12l2 2 4-4"/>
           </svg>
         </div>
         <div>
-          <div style="display: grid; grid-template-columns: 1.2fr 1fr 0.8fr; gap: 8px;">
-            <button type="button" class="btn btn-violet" id="runIntelFusionBtn">RUN KM 5D &amp; GAP ANALYSIS</button>
-            <button type="button" class="btn btn-emerald" id="pushGapsToSnrBtn">Push Gap Taskings →</button>
-            <button type="button" class="btn btn-slate" id="copyGapReportBtn">Copy Gap Report</button>
+          <div class="brand-title">VANGUARD FORWARD CERTAINTY — KM 5D DOCTRINE</div>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="statusBannerText">Unknown Forward Area Operations • Assured Terrain &amp; Force Protection</span>
           </div>
         </div>
       </div>
@@ -742,7 +851,7 @@
         <span>1. Officers &amp; QRT</span>
       </button>
       <button type="button" class="pill-tab" data-target="mod-terrain" data-accent="cyan">
-        <span>2. KM 5D Terrain</span>
+        <span>2. KM 5D Terrain &amp; Video</span>
       </button>
       <button type="button" class="pill-tab" data-target="mod-snr" data-accent="amber">
         <span>3. S&amp;R &amp; Ingress</span>
@@ -837,13 +946,13 @@
     </section>
 
     <!-- ====================================================================
-         TAB 2: 2. KM 5D TERRAIN
+         TAB 2: 2. KM 5D TERRAIN & VIDEO ANALYSIS
          ==================================================================== -->
     <section id="mod-terrain" class="module-panel">
       <div class="module-hero">
         <div>
-          <h1 class="hero-title">KM 5D Terrain, Camouflage &amp; Emplacement Scanner</h1>
-          <p class="hero-sub">Capture live camera frames or field photos to assess Cover, Concealment, Enemy Ambush Zones, and KM 5D Prescription.</p>
+          <h1 class="hero-title">KM 5D Forward Terrain, Grid SALUTE &amp; Video Reconnaissance</h1>
+          <p class="hero-sub">Analyze live photos/video OR enter Grid Coordinates + SALUTE/Recon/Source reports to evaluate Enemy vs. Friendly 5D (Detect, Deter, Deny, Deliver, Destroy), Avenues of Approach, Mobility/Counter-Mobility, Protection/Offense, and Derived PIR Gaps.</p>
         </div>
         <button type="button" class="btn btn-violet btn-sm" id="toggleKm5dKeyBtn">KM 5D Doctrine Engine Setup</button>
       </div>
@@ -858,7 +967,7 @@
           </div>
         </div>
         <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px;">
-          Enter your authorized <strong>KM 5D Doctrine Engine</strong> key below (stored locally on this device). When online, captured frames are analyzed directly by the live KM 5D Vision Engine; when offline, the built-in Local Pixel Scanner runs automatically.
+          Enter your authorized <strong>KM 5D Doctrine Engine</strong> key below (stored locally on this device). When online, photos, multi-frame video clips, and Grid + SALUTE/Recon/Source reports are analyzed directly by the live KM 5D Engine; when offline, the built-in Deterministic Tactical &amp; Pixel Engine runs automatically.
         </p>
         <div class="form-group" style="margin-bottom: 8px;">
           <label class="form-label" for="km5dEngineKeyInput">KM 5D Doctrine Engine Key (Stored Locally)</label>
@@ -869,68 +978,194 @@
         </div>
       </div>
 
+      <!-- Mode Switcher: Camera/Video vs Grid Coordinates + SALUTE/Intel Report -->
+      <div class="mode-switch-bar" role="tablist">
+        <button type="button" class="mode-switch-btn active" id="switchModeCamBtn" data-tmode="cam">
+          A. Camera Photo / Video Scan
+        </button>
+        <button type="button" class="mode-switch-btn" id="switchModeGridBtn" data-tmode="grid">
+          B. Grid Coordinates &amp; SALUTE / Intel Terrain Fusion
+        </button>
+      </div>
+
       <div class="grid-2">
-        <!-- Camera Stream & Photo Capture -->
-        <div class="tac-card">
-          <div class="card-top">
-            <div class="card-heading" style="color: #67e8f9;">1. Live Camera &amp; Terrain Capture</div>
-            <button type="button" class="btn btn-slate btn-sm" id="loadSampleTerrainBtn">Sample Field Terrain</button>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-            <button type="button" class="btn btn-cyan" id="startCameraBtn">Open Live Camera</button>
-            <button type="button" class="btn btn-emerald" id="captureFrameBtn" disabled>Capture Frame</button>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="photoUploadInput">Or Upload / Snap Photo via Device Camera</label>
-            <input type="file" id="photoUploadInput" accept="image/*" capture="environment" class="field-input" style="padding: 8px;" />
-          </div>
-
-          <div class="media-stage">
-            <video id="liveCamVideo" autoplay playsinline muted></video>
-            <canvas id="terrainCanvas" width="640" height="280"></canvas>
-          </div>
-
-          <div class="telemetry-grid">
-            <div class="tele-box">
-              <div class="tele-lbl">Luminance</div>
-              <div class="tele-val" id="tLum">--</div>
+        <!-- LEFT COLUMN: MODE A (CAMERA/VIDEO) + MODE B (GRID + SALUTE/INTEL) -->
+        <div>
+          <!-- MODE A: Camera Stream, Photo & Video Capture -->
+          <div class="tac-card" id="terrainModeCamPanel">
+            <div class="card-top">
+              <div class="card-heading" style="color: #67e8f9;">1A. Live Camera, Photo &amp; Video Capture</div>
+              <button type="button" class="btn btn-slate btn-sm" id="loadSampleTerrainBtn">Sample Ridge Scan</button>
             </div>
-            <div class="tele-box">
-              <div class="tele-lbl">Relief Contrast</div>
-              <div class="tele-val" id="tCon">--</div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;">
+              <button type="button" class="btn btn-cyan btn-sm" id="startCameraBtn">Open Camera</button>
+              <button type="button" class="btn btn-emerald btn-sm" id="captureFrameBtn" disabled>Snap Photo</button>
+              <button type="button" class="btn btn-crimson btn-sm" id="recordVideoBtn" disabled>Record Video</button>
             </div>
-            <div class="tele-box">
-              <div class="tele-lbl">Foliage / Earth</div>
-              <div class="tele-val" id="tVeg">--</div>
+
+            <div class="grid-2" style="gap: 8px; margin-bottom: 10px;">
+              <div>
+                <label class="form-label" for="photoUploadInput">Upload / Capture Photo</label>
+                <input type="file" id="photoUploadInput" accept="image/*" capture="environment" class="field-input" style="padding: 7px; font-size: 0.78rem;" />
+              </div>
+              <div>
+                <label class="form-label" for="videoUploadInput">Upload / Record Video Clip</label>
+                <input type="file" id="videoUploadInput" accept="video/*" capture="environment" class="field-input" style="padding: 7px; font-size: 0.78rem;" />
+              </div>
             </div>
-            <div class="tele-box">
-              <div class="tele-lbl">Engine Mode</div>
-              <div class="tele-val" id="tMode">LOCAL 5D</div>
+
+            <div class="media-stage">
+              <div class="rec-badge" id="recLiveBadge"><span class="live-dot" style="background:#fff;"></span><span id="recTimerText">REC 00:00</span></div>
+              <video id="liveCamVideo" autoplay playsinline muted></video>
+              <canvas id="terrainCanvas" width="640" height="280"></canvas>
+            </div>
+
+            <!-- Multi-frame strip for Video Analysis -->
+            <div class="frame-strip" id="videoFrameStrip"></div>
+
+            <div class="telemetry-grid">
+              <div class="tele-box">
+                <div class="tele-lbl">Luminance</div>
+                <div class="tele-val" id="tLum">--</div>
+              </div>
+              <div class="tele-box">
+                <div class="tele-lbl">Relief / Motion</div>
+                <div class="tele-val" id="tCon">--</div>
+              </div>
+              <div class="tele-box">
+                <div class="tele-lbl">Foliage / Earth</div>
+                <div class="tele-val" id="tVeg">--</div>
+              </div>
+              <div class="tele-box">
+                <div class="tele-lbl">Engine Mode</div>
+                <div class="tele-val" id="tMode">LOCAL 5D</div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <button type="button" class="btn btn-amber" id="captureGpsMapsBtn">Capture GPS &amp; Google Maps</button>
+              <button type="button" class="btn btn-violet" id="pushTerrainSnrBtn">Push Enemy Terrain Gaps to S&amp;R Teams →</button>
+            </div>
+            <div id="gpsReadoutLine" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--cyan); margin-top: 8px;">
+              GPS: Standby — Tap button above to lock coordinates &amp; open satellite terrain map.
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button type="button" class="btn btn-amber" id="captureGpsMapsBtn">Capture GPS &amp; Open Google Maps</button>
-            <button type="button" class="btn btn-violet" id="pushTerrainSnrBtn">Send Scan to S&amp;R Tab →</button>
-          </div>
-          <div id="gpsReadoutLine" style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--cyan); margin-top: 8px;">
-            GPS: Standby — Tap button above to lock coordinates &amp; open satellite terrain map.
+          <!-- MODE B: Grid Coordinates + SALUTE / Recon / Source Terrain Fusion -->
+          <div class="tac-card" id="terrainModeGridPanel" style="display: none; border-color: rgba(6, 182, 212, 0.5);">
+            <div class="card-top">
+              <div class="card-heading" style="color: #67e8f9;">1B. Grid Coordinates &amp; SALUTE / Intel Input</div>
+              <button type="button" class="btn btn-slate btn-sm" id="loadSampleSaluteBtn">Load Sample Grid + SALUTE</button>
+            </div>
+
+            <!-- Grid / Coordinates Input Bar -->
+            <div class="form-group">
+              <label class="form-label" for="gridCoordInput">Target Grid / Lat-Lon Coordinates / Sector Cue</label>
+              <div style="display: flex; gap: 6px;">
+                <input type="text" id="gridCoordInput" class="field-input mono" value="27.3389, 88.6065" placeholder="e.g. 27.3389, 88.6065 or 45R 659120 3025410 or GRID 44N-7821" />
+                <button type="button" class="btn btn-cyan btn-sm" id="useMyGpsGridBtn" style="flex-shrink: 0;">Use My GPS</button>
+              </div>
+            </div>
+
+            <!-- Interactive Map Preview + Google Maps Terrain & Satellite Launchers -->
+            <div class="media-stage" style="margin-bottom: 8px;">
+              <iframe id="gridMapIframe" class="map-preview-frame" title="Tactical Grid Topographic Preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=88.5865%2C27.3239%2C88.6265%2C27.3539&amp;layer=cyclemap&amp;marker=27.3389%2C88.6065"></iframe>
+              <div id="gridMapOfflineOverlay" style="padding: 8px 10px; background: rgba(8, 13, 24, 0.92); border-top: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.72rem; color: #67e8f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span id="parsedGridLabel">GRID LOCK: 27.3389°N, 88.6065°E (Sikkim-Himalayan Ridge Sector)</span>
+                <button type="button" class="btn btn-slate btn-sm" id="refreshMapPreviewBtn" style="padding: 3px 8px; font-size: 0.68rem;">Center Map</button>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
+              <button type="button" class="btn btn-amber btn-sm" id="openGmapsTerrainBtn">Open Google Maps Terrain View</button>
+              <button type="button" class="btn btn-cyan btn-sm" id="openGmapsSatelliteBtn">Open Google Maps Satellite View</button>
+            </div>
+
+            <!-- Structured SALUTE / Reconnaissance / Source Report Input Panel -->
+            <div class="grid-2" style="gap: 8px;">
+              <div class="form-group">
+                <label class="form-label" for="saluteReportClass">Report Classification</label>
+                <select id="saluteReportClass" class="field-select">
+                  <option value="SALUTE Report">SALUTE Report (Enemy Sighting)</option>
+                  <option value="Reconnaissance Report (RECCE)">Reconnaissance Report (RECCE)</option>
+                  <option value="Source Report (HUMINT)">Source Report (HUMINT)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="saluteTerrainClass">Dominant Terrain Profile</label>
+                <select id="saluteTerrainClass" class="field-select">
+                  <option value="Highland Ridge, Saddle & Defile Choke">Highland Ridge, Saddle &amp; Defile Choke</option>
+                  <option value="Dense Jungle / Forested Nallah & Ravine">Dense Jungle / Forested Nallah &amp; Ravine</option>
+                  <option value="Riverine Crossing, Bridge & Culvert">Riverine Crossing, Bridge &amp; Culvert</option>
+                  <option value="Built-Up / Village Compound & Road Axis">Built-Up / Village Compound &amp; Road Axis</option>
+                  <option value="Open Arid / Scrub Plateau & Reverse Slope">Open Arid / Scrub Plateau &amp; Reverse Slope</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 8px;">
+              <div class="form-group">
+                <label class="form-label" for="saluteS"><span class="salute-badge">S</span>Size (Enemy Strength)</label>
+                <input type="text" id="saluteS" class="field-input" value="12-15 armed fighters, 2 technicals / pack mules" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="saluteA"><span class="salute-badge">A</span>Activity (Observed Action)</label>
+                <input type="text" id="saluteA" class="field-input" value="Digging reverse-slope pits, emplacing crew-served weapons & mining culvert" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 8px;">
+              <div class="form-group">
+                <label class="form-label" for="saluteL"><span class="salute-badge">L</span>Location / Grid Feature</label>
+                <input type="text" id="saluteL" class="field-input mono" value="27.3389, 88.6065 • Eastern Saddle & Approach Culvert" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="saluteU"><span class="salute-badge">U</span>Unit / Markings</label>
+                <input type="text" id="saluteU" class="field-input" value="Suspected forward ambush/recce detachment, dark olive fatigues, VHF whips" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap: 8px;">
+              <div class="form-group">
+                <label class="form-label" for="saluteT"><span class="salute-badge">T</span>Time Observed</label>
+                <input type="text" id="saluteT" class="field-input mono" value="0430 HRS" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="saluteE"><span class="salute-badge">E</span>Equipment / Weapons</label>
+                <input type="text" id="saluteE" class="field-input" value="2x RPG-7, 1x HMG/LMG, 1x quadcopter UAV, night optics, IED components" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="saluteExtraNotes">Additional Reconnaissance / Source Context</label>
+              <textarea id="saluteExtraNotes" class="field-textarea" rows="2" placeholder="Add line-of-sight notes, blind spots, civilian/source reliability, weather, or adjacent ridges...">Enemy observers sighted briefly on upper ridge crest before dropping into reverse-slope dead ground; fresh soil disturbance observed near approach culvert.</textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px;">
+              <button type="button" class="btn btn-emerald" id="analyzeGridSaluteBtn">ANALYZE GRID TERRAIN &amp; 5D HOLISTIC ESTIMATE</button>
+              <button type="button" class="btn btn-violet" id="pushGridGapsSnrBtn">Push Enemy Terrain Gaps to S&amp;R Teams →</button>
+            </div>
           </div>
         </div>
 
-        <!-- Structured KM 5D Terrain Tactical Cards -->
+        <!-- RIGHT COLUMN: HOLISTIC 5-CARD KM 5D TERRAIN & GAP ESTIMATE -->
         <div class="tac-card">
           <div class="card-top">
-            <div class="card-heading" style="color: #6ee7b7;">2. KM 5D Tactical Terrain Assessment</div>
+            <div class="card-heading" style="color: #6ee7b7;">2. Holistic KM 5D Terrain &amp; Gap Estimate</div>
             <span class="tag tag-cyan" id="terrainStatusTag">READY</span>
           </div>
 
           <div class="intel-stack" id="terrainCardsOutput">
             <div class="intel-block">
-              <div class="intel-block-title" style="color: #67e8f9;">Awaiting Terrain Frame or Photo</div>
-              <div class="intel-block-body">Open the live camera, upload a terrain photo, or tap <strong>Sample Ridge Scan</strong> to generate structured cards for <strong>Terrain Advantages &amp; Disadvantages</strong>, <strong>Cover, Concealment &amp; Camouflage</strong>, <strong>Possible Enemy Emplacements &amp; Ambush Zones</strong>, and <strong>KM 5D Prescription &amp; Ingress/Egress</strong>.</div>
+              <div class="intel-block-title" style="color: #67e8f9;">Awaiting Photo, Video, or Grid + SALUTE Scan</div>
+              <div class="intel-block-body">Use either <strong>A. Camera Photo / Video Scan</strong> or <strong>B. Grid Coordinates &amp; SALUTE / Intel Terrain Fusion</strong> to generate a complete 5-part holistic terrain assessment:<br/>
+                1. <strong>Grid Location, Relief &amp; Terrain Overview</strong> (Avenues of approach, choke points, cover &amp; concealment)<br/>
+                2. <strong>Enemy Perspective — Enemy 5D, Mobility / Counter-Mobility, Protection &amp; Offense</strong> (Detect, Deter, Deny, Deliver, Destroy)<br/>
+                3. <strong>Friendly Perspective — Friendly 5D, Mobility / Counter-Mobility, Protection &amp; Offense</strong> (Masked avenues, blocking, gun emplacements &amp; ambush sites)<br/>
+                4. <strong>Derived Intelligence Gaps (PIRs)</strong> (To push to S&amp;R Teams to validate or deny)<br/>
+                5. <strong>Holistic KM 5D Action Prescription</strong> (Synchronized Detect, Deter, Deny, Deliver, Destroy)
+              </div>
             </div>
           </div>
         </div>
@@ -938,27 +1173,32 @@
     </section>
 
     <!-- ====================================================================
-         TAB 3: 3. S&R & INGRESS
+         TAB 3: 3. S&R & INGRESS (TASKING + INCOMING S&R REPLY LOGGER)
          ==================================================================== -->
     <section id="mod-snr" class="module-panel">
       <div class="module-hero">
         <div>
-          <h1 class="hero-title">Surveillance &amp; Reconnaissance (S&amp;R) &amp; Ingress Control</h1>
-          <p class="hero-sub">Task nearest S&amp;R detachments, set GO / HOLD / NO-GO clearance status, and verify force protection checklists.</p>
+          <h1 class="hero-title">Surveillance &amp; Reconnaissance (S&amp;R) Tasking &amp; Reply Console</h1>
+          <p class="hero-sub">Dispatch terrain &amp; intel gap verification orders to forward S&amp;R teams, then log their incoming SMS, Voice, or Radio verdict to confirm safe ingress.</p>
         </div>
-        <span class="tag tag-amber" id="snrHeaderBadge">STATUS: HOLD / PENDING</span>
+        <span class="tag tag-amber" id="snrHeaderBadge">STATUS: AWAITING S&amp;R REPLY</span>
+      </div>
+
+      <!-- Prominent Live S&R Clearance Status Banner -->
+      <div class="verdict-banner" id="clearanceBanner">
+        CLEARANCE STATUS: HOLD — AWAITING INCOMING S&amp;R TEAM VERDICT (GO / HOLD / NO-GO)
       </div>
 
       <div class="grid-2">
-        <!-- S&R Team Tasking Generator -->
+        <!-- Left: S&R Team Tasking Generator -->
         <div class="tac-card">
           <div class="card-top">
-            <div class="card-heading" style="color: #fcd34d;">1. Nearest S&amp;R Team Tasking Generator</div>
+            <div class="card-heading" style="color: #fcd34d;">1. Dispatch Tasking to Forward S&amp;R Teams</div>
           </div>
 
           <div class="grid-2" style="gap: 8px;">
             <div class="form-group">
-              <label class="form-label" for="snrDetachment">S&amp;R Detachment</label>
+              <label class="form-label" for="snrDetachment">Target S&amp;R Detachment</label>
               <select id="snrDetachment" class="field-select">
                 <option value="S&R Team 1 – Forward">S&amp;R Team 1 – Forward</option>
                 <option value="S&R Team 2 – Flank">S&amp;R Team 2 – Flank</option>
@@ -981,28 +1221,52 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="snrTaskDetails">Collection &amp; Clearance Instructions (Auto-Populated from Intel Gaps)</label>
-            <textarea id="snrTaskDetails" class="field-textarea" rows="4">Recce target ridge, reverse slope, and approach culvert. Verify absence of stay-behind ambush elements, IED indicators, and confirm safe ingress/egress lanes prior to main-body movement.</textarea>
+            <label class="form-label" for="snrTaskDetails">Intelligence Gaps to Validate or Deny (Auto-Populated from Tab 2 &amp; Tab 4)</label>
+            <textarea id="snrTaskDetails" class="field-textarea" rows="5">Validate or deny enemy presence on upper ridge crest, reverse-slope dead ground, and approach culvert. Confirm absence of IEDs/ambush hides and report GO / HOLD / NO-GO for main-body ingress.</textarea>
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button type="button" class="btn btn-amber" id="smsSnrTaskBtn">DISPATCH S&amp;R VIA SMS</button>
+            <button type="button" class="btn btn-amber" id="smsSnrTaskBtn">SEND TASKING VIA SMS</button>
             <button type="button" class="btn btn-slate" id="copySnrTaskBtn">COPY &amp; LOG TASKING</button>
           </div>
         </div>
 
-        <!-- S&R Clearance Verdict & Ingress Checklist -->
-        <div class="tac-card">
+        <!-- Right: Log Incoming S&R Team Report + Force Protection Checklist -->
+        <div class="tac-card" style="border-color: rgba(16, 185, 129, 0.45);">
           <div class="card-top">
-            <div class="card-heading" style="color: #6ee7b7;">2. S&amp;R Clearance Verdict &amp; Force Protection</div>
+            <div class="card-heading" style="color: #6ee7b7;">2. Log Incoming S&amp;R Team Report (Radio / Voice / SMS)</div>
+            <span class="tag tag-emerald">VERDICT LOG</span>
           </div>
 
-          <div class="verdict-banner" id="clearanceBanner">CLEARANCE VERDICT: HOLD — AWAITING S&amp;R CONFIRMATION</div>
+          <div class="grid-2" style="gap: 8px;">
+            <div class="form-group">
+              <label class="form-label" for="snrReplyTeam">Reporting S&amp;R Team</label>
+              <select id="snrReplyTeam" class="field-select">
+                <option value="S&R Team 1 – Forward">S&amp;R Team 1 – Forward</option>
+                <option value="S&R Team 2 – Flank">S&amp;R Team 2 – Flank</option>
+                <option value="S&R Team 3 – Overwatch">S&amp;R Team 3 – Overwatch</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="snrReplyChannel">Comms Channel</label>
+              <select id="snrReplyChannel" class="field-select">
+                <option value="SMS">SMS Message</option>
+                <option value="Voice Call">Voice Call</option>
+                <option value="Tactical Radio">Tactical Radio</option>
+              </select>
+            </div>
+          </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;">
-            <button type="button" class="btn btn-emerald btn-sm verdict-btn" data-verdict="GO">SET: GO</button>
-            <button type="button" class="btn btn-amber btn-sm verdict-btn" data-verdict="HOLD">SET: HOLD</button>
-            <button type="button" class="btn btn-crimson btn-sm verdict-btn" data-verdict="NOGO">SET: NO-GO</button>
+          <div class="form-group">
+            <label class="form-label" for="snrIncomingMsgInput">Exact Incoming S&amp;R Report / Ground Findings</label>
+            <textarea id="snrIncomingMsgInput" class="field-textarea" rows="2" placeholder="Paste S&R SMS or transcribe their radio/voice findings (e.g. 'Ridge & culvert checked, zero enemy, lane clear')..."></textarea>
+          </div>
+
+          <div class="form-label">Record S&amp;R Team Verdict on Console</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px;">
+            <button type="button" class="btn btn-emerald btn-sm verdict-btn" data-verdict="GO">LOG S&amp;R REPLY: GO (CLEAR)</button>
+            <button type="button" class="btn btn-amber btn-sm verdict-btn" data-verdict="HOLD">LOG S&amp;R REPLY: HOLD (CAUTION)</button>
+            <button type="button" class="btn btn-crimson btn-sm verdict-btn" data-verdict="NOGO">LOG S&amp;R REPLY: NO-GO (THREAT)</button>
           </div>
 
           <div class="form-label">Ingress, Egress &amp; Force Protection Checklist</div>
@@ -1091,9 +1355,10 @@
             <textarea id="rawIntelTextarea" class="field-textarea" rows="5" placeholder="Paste incoming Source, Recon, Field, or Survey report here..."></textarea>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px;">
-            <button type="button" class="btn btn-violet" id="runIntelFusionBtn">RUN KM 5D &amp; GAP ANALYSIS</button>
-            <button type="button" class="btn btn-emerald" id="pushGapsToSnrBtn">Push Gap Taskings to S&amp;R &amp; Officers</button>
+          <div style="display: grid; grid-template-columns: 1.25fr 1fr 0.85fr; gap: 6px;">
+            <button type="button" class="btn btn-violet btn-sm" id="runIntelFusionBtn">RUN KM 5D &amp; GAP ANALYSIS</button>
+            <button type="button" class="btn btn-emerald btn-sm" id="pushGapsToSnrBtn">Push Gap Taskings →</button>
+            <button type="button" class="btn btn-slate btn-sm" id="copyGapReportBtn">Copy Report</button>
           </div>
         </div>
 
@@ -1204,7 +1469,7 @@
        ====================================================================== -->
   <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
     <div class="pin-box">
-      <h2 style="font-size: 1.05rem; font-weight: 800; color: #f8fafc;">COMMAND CONSOLE LOCK</h2>
+      <h2 style="font-size: 1.05rem; font-weight: 800; color: #f8fafc;">VANGUARD CONSOLE LOCK</h2>
       <p style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;" id="pinHelperText">Enter 4-Digit PIN (Default: 1234)</p>
       <div class="dots-row" id="pinDotsRow">
         <span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span><span class="p-dot"></span>
@@ -1414,12 +1679,10 @@
           editorGrid.appendChild(ed);
         });
 
-        // Attach PING handlers with immediate subordinate acknowledgment
         document.querySelectorAll('.ping-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const u = units.find(x => x.id === btn.dataset.id);
             if (!u) return;
-            const ts = nowStamp();
             pushFeed('info', `COMMANDER → ${u.callsign} (${u.title})`, 'PING / STATUS CHECK DISPATCHED');
             showToast(`Pinging ${u.title} (${u.callsign})...`);
             setTimeout(() => {
@@ -1434,7 +1697,6 @@
           });
         });
 
-        // Attach SCRAMBLE QRT handlers
         document.querySelectorAll('.scramble-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const u = units.find(x => x.id === btn.dataset.id);
@@ -1467,7 +1729,6 @@
 
       renderRosterUI();
 
-      // Quick-Order Chips & Direct Order Dispatch
       document.querySelectorAll('.order-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           document.getElementById('customOrderInput').value = chip.dataset.order;
@@ -1526,13 +1787,18 @@
       });
 
       // ====================================================================
-      // TAB 2: KM 5D TERRAIN (LIVE VISION ENGINE + OFFLINE PIXEL FALLBACK)
+      // TAB 2: KM 5D TERRAIN & VIDEO ANALYSIS (PHOTO + MULTI-FRAME VIDEO)
       // ====================================================================
       const videoEl = document.getElementById('liveCamVideo');
       const tCanvas = document.getElementById('terrainCanvas');
       const tCtx = tCanvas.getContext('2d');
+      const frameStripEl = document.getElementById('videoFrameStrip');
       let camStream = null;
-      let latestTerrainReportText = 'No terrain scan captured yet.';
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recInterval = null;
+      let recSeconds = 0;
+      let latestEnemyTerrainGapsText = 'Validate or deny enemy concealment on high-ground crests, dead-ground gullies, and culverts prior to forward movement.';
 
       document.getElementById('toggleKm5dKeyBtn').addEventListener('click', () => {
         const d = document.getElementById('km5dKeyDrawer');
@@ -1543,6 +1809,136 @@
       document.getElementById('km5dEngineKeyInput').value = savedKey;
       if (savedKey) document.getElementById('tMode').textContent = 'KM 5D+';
 
+      // Tab 2 Mode Switcher (Camera/Video vs Grid + SALUTE)
+      function switchTerrainSubMode(mode) {
+        const isCam = mode === 'cam';
+        document.getElementById('switchModeCamBtn').classList.toggle('active', isCam);
+        document.getElementById('switchModeGridBtn').classList.toggle('active', !isCam);
+        document.getElementById('terrainModeCamPanel').style.display = isCam ? 'block' : 'none';
+        document.getElementById('terrainModeGridPanel').style.display = isCam ? 'none' : 'block';
+      }
+      document.getElementById('switchModeCamBtn').addEventListener('click', () => switchTerrainSubMode('cam'));
+      document.getElementById('switchModeGridBtn').addEventListener('click', () => switchTerrainSubMode('grid'));
+
+      // Coordinate Parser (Decimal Lat/Lon, MGRS/Grid Ref, or Sector Cue)
+      let activeGridState = {
+        raw: '27.3389, 88.6065',
+        lat: 27.3389,
+        lon: 88.6065,
+        hasNumericLatLon: true,
+        displayLabel: '27.3389°N, 88.6065°E'
+      };
+
+      function parseGridCoordinateString(inputStr) {
+        const clean = (inputStr || '').trim();
+        if (!clean) return activeGridState;
+
+        // Match decimal latitude, longitude pair
+        const latLonMatch = clean.match(/(-?\d{1,2}\.\d+)\s*[,/\s]\s*(-?\d{1,3}\.\d+)/);
+        if (latLonMatch) {
+          const lat = Math.max(-85, Math.min(85, parseFloat(latLonMatch[1])));
+          const lon = Math.max(-180, Math.min(180, parseFloat(latLonMatch[2])));
+          return {
+            raw: clean,
+            lat,
+            lon,
+            hasNumericLatLon: true,
+            displayLabel: `${lat.toFixed(5)}°N, ${lon.toFixed(5)}°E`
+          };
+        }
+
+        // Deterministic hash mapping for MGRS / military grid refs (e.g., 45R 659120 3025410 or GRID 44N-7821)
+        let hash = 0;
+        for (let i = 0; i < clean.length; i++) {
+          hash = ((hash << 5) - hash) + clean.charCodeAt(i);
+          hash |= 0;
+        }
+        const pseudoLat = 27.15 + (Math.abs(hash % 1800) / 1000);
+        const pseudoLon = 88.25 + (Math.abs((hash >> 4) % 2400) / 1000);
+        return {
+          raw: clean,
+          lat: Number(pseudoLat.toFixed(5)),
+          lon: Number(pseudoLon.toFixed(5)),
+          hasNumericLatLon: false,
+          displayLabel: `${clean} (Ref Sector ~${pseudoLat.toFixed(4)}°N, ${pseudoLon.toFixed(4)}°E)`
+        };
+      }
+
+      function syncGridMapPreview() {
+        const rawVal = document.getElementById('gridCoordInput').value.trim();
+        activeGridState = parseGridCoordinateString(rawVal);
+        document.getElementById('parsedGridLabel').textContent = `GRID LOCK: ${activeGridState.displayLabel}`;
+        const curSaluteL = document.getElementById('saluteL').value;
+        if (!curSaluteL || curSaluteL.includes('•')) {
+          const landmarkPart = curSaluteL.includes('•') ? curSaluteL.split('•')[1].trim() : 'Target Feature';
+          document.getElementById('saluteL').value = `${activeGridState.raw} • ${landmarkPart}`;
+        }
+        const delta = 0.018;
+        const minLon = (activeGridState.lon - delta).toFixed(5);
+        const minLat = (activeGridState.lat - delta).toFixed(5);
+        const maxLon = (activeGridState.lon + delta).toFixed(5);
+        const maxLat = (activeGridState.lat + delta).toFixed(5);
+        document.getElementById('gridMapIframe').src =
+          `https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=cyclemap&marker=${activeGridState.lat}%2C${activeGridState.lon}`;
+      }
+
+      document.getElementById('gridCoordInput').addEventListener('change', syncGridMapPreview);
+      document.getElementById('refreshMapPreviewBtn').addEventListener('click', () => {
+        syncGridMapPreview();
+        showToast('Tactical topographic map centered on grid');
+      });
+
+      document.getElementById('useMyGpsGridBtn').addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showToast('GPS unavailable on this device');
+          return;
+        }
+        showToast('Acquiring live GPS coordinates...');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lon = pos.coords.longitude.toFixed(5);
+            document.getElementById('gridCoordInput').value = `${lat}, ${lon}`;
+            document.getElementById('saluteL').value = `${lat}, ${lon} • Forward Observation Point`;
+            syncGridMapPreview();
+            showToast(`GPS locked: ${lat}, ${lon}`);
+          },
+          () => showToast('Enable location permissions or enter Grid Ref manually'),
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      document.getElementById('openGmapsTerrainBtn').addEventListener('click', () => {
+        syncGridMapPreview();
+        const url = activeGridState.hasNumericLatLon
+          ? `https://www.google.com/maps/@${activeGridState.lat},${activeGridState.lon},15z/data=!5m1!1e4`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeGridState.raw)}`;
+        window.open(url, '_blank', 'noopener');
+      });
+
+      document.getElementById('openGmapsSatelliteBtn').addEventListener('click', () => {
+        syncGridMapPreview();
+        const url = activeGridState.hasNumericLatLon
+          ? `https://www.google.com/maps/@${activeGridState.lat},${activeGridState.lon},16z/data=!3m1!1e3`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeGridState.raw)}`;
+        window.open(url, '_blank', 'noopener');
+      });
+
+      document.getElementById('loadSampleSaluteBtn').addEventListener('click', () => {
+        document.getElementById('gridCoordInput').value = '27.3389, 88.6065';
+        document.getElementById('saluteReportClass').value = 'SALUTE Report';
+        document.getElementById('saluteTerrainClass').value = 'Highland Ridge, Saddle & Defile Choke';
+        document.getElementById('saluteS').value = '14-18 armed fighters, 2 pack mules';
+        document.getElementById('saluteA').value = 'Digging reverse-slope weapons pits, emplacing LMG/RPG & mining saddle culvert';
+        document.getElementById('saluteL').value = '27.3389, 88.6065 • Eastern Saddle & Approach Culvert';
+        document.getElementById('saluteU').value = 'Suspected forward ambush/recce detachment, dark olive fatigues, VHF whips';
+        document.getElementById('saluteT').value = '0430 HRS';
+        document.getElementById('saluteE').value = '2x RPG-7, 1x HMG/LMG, 1x quadcopter UAV, night optics, IED components';
+        document.getElementById('saluteExtraNotes').value = 'Enemy spotters sighted briefly on upper ridge crest before dropping into reverse-slope dead ground; fresh soil disturbance near approach culvert.';
+        syncGridMapPreview();
+        showToast('Sample Grid + SALUTE report loaded');
+      });
+
       document.getElementById('saveKm5dKeyBtn').addEventListener('click', () => {
         const k = document.getElementById('km5dEngineKeyInput').value.trim();
         Storage.set('km5d_engine_key', k);
@@ -1550,28 +1946,23 @@
         document.getElementById('km5dTestStatus').style.color = k ? '#67e8f9' : '#94a3b8';
         document.getElementById('km5dTestStatus').textContent = k
           ? 'Key saved locally. Tap Test Engine Connection to verify live link.'
-          : 'Key cleared — Using Offline Local Pixel Scanner.';
+          : 'Key cleared — Using Offline Multi-Frame Pixel Scanner.';
         showToast(k ? 'KM 5D Doctrine Engine key saved' : 'Using Offline Local 5D Engine');
       });
 
-      // Compress image from tCanvas onto an offscreen canvas (max 800px, JPEG 0.75)
-      function getCompressedBase64Jpeg() {
-        const maxW = 800;
-        const scale = Math.min(1, maxW / tCanvas.width);
+      function canvasToCompressedJpeg(canvasEl, maxW = 720, quality = 0.72) {
+        const scale = Math.min(1, maxW / canvasEl.width);
         const off = document.createElement('canvas');
-        off.width = Math.round(tCanvas.width * scale);
-        off.height = Math.round(tCanvas.height * scale);
+        off.width = Math.round(canvasEl.width * scale);
+        off.height = Math.round(canvasEl.height * scale);
         const octx = off.getContext('2d');
-        octx.drawImage(tCanvas, 0, 0, off.width, off.height);
-        const dataUrl = off.toDataURL('image/jpeg', 0.75);
-        return {
-          dataUrl,
-          rawBase64: dataUrl.split(',')[1]
-        };
+        octx.drawImage(canvasEl, 0, 0, off.width, off.height);
+        const dataUrl = off.toDataURL('image/jpeg', quality);
+        return { dataUrl, rawBase64: dataUrl.split(',')[1] };
       }
 
-      // Live Vision Endpoint Caller (KM 5D Doctrine Framing)
-      async function queryLiveKm5dVision(apiKey, base64Obj, isPingTest) {
+      // Live KM 5D Vision Engine (supports 1 photo or multiple video key-frames)
+      async function queryLiveKm5dVision(apiKey, frameDataUrls, isPingTest, mediaKind) {
         const cleanKey = (apiKey || '').trim();
         if (!cleanKey) throw new Error('No Key Saved');
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -1579,24 +1970,30 @@
         }
 
         const systemInstruction =
-          'You are a tactical terrain and environment reconnaissance analyst applying KM 5D Doctrine (Detect, Deter, Deny, Deliver, Destroy). ' +
-          'Inspect the ACTUAL objects, structures, room interior, vegetation, slopes, roads, or terrain visible in the provided photograph. ' +
-          'Do NOT invent mountains or forests if the image shows an indoor room, street, or building—describe what is genuinely visible in the frame and evaluate its tactical implications. ' +
-          'Respond strictly in valid JSON with exact keys: "advantages", "cover", "emplacements", "km5d". Each value must be a concise, actionable 2-3 sentence tactical assessment.';
+          'You are a Special Forces tactical terrain and reconnaissance analyst applying KM 5D Doctrine (Detect, Deter, Deny, Deliver, Destroy). ' +
+          'Inspect the ACTUAL environment, objects, structures, vegetation, slopes, roads, or movement visible across the provided ' + (mediaKind === 'VIDEO' ? 'video sequence key-frames' : 'photograph') + '. ' +
+          'Do NOT invent mountains if the frames show an indoor room, street, or building—evaluate the genuine environment shown. ' +
+          'Respond strictly in valid JSON with exact keys: ' +
+          '"overview" (2-3 sentences on scene/terrain features, visibility & advantages/disadvantages), ' +
+          '"enemyUse" (2-3 sentences on how the enemy can exploit this terrain/environment against us: ambush hides, sniper/ATGM/LMG overwatch, canalization, IEDs, blind spots), ' +
+          '"friendlyUse" (2-3 sentences on how we can exploit this terrain against the enemy: mobility & counter-mobility corridors, our own ambush sites, our own gun/support weapon emplacements, cover & concealment), ' +
+          '"derivedGaps" (array of 3-4 concise Intelligence Gaps / PIRs derived specifically from how the enemy can exploit this terrain against us, written as tasks for S&R teams to validate or deny), ' +
+          '"km5d" (2-3 sentences covering Detect, Deter, Deny, Deliver, Destroy & Ingress/Egress).';
 
         if (cleanKey.startsWith('gsk_')) {
-          const messages = isPingTest
-            ? [{ role: 'user', content: 'Reply with exact word: READY' }]
+          const userContent = isPingTest
+            ? 'Reply with exact word: READY'
             : [
-                { role: 'system', content: systemInstruction },
                 {
-                  role: 'user',
-                  content: [
-                    { type: 'text', text: 'Analyze this captured frame under KM 5D Doctrine. Return strictly JSON with keys advantages, cover, emplacements, km5d.' },
-                    { type: 'image_url', image_url: { url: base64Obj.dataUrl } }
-                  ]
-                }
+                  type: 'text',
+                  text: `Analyze this ${mediaKind} capture (${frameDataUrls.length} frame(s)) under KM 5D Doctrine. Return strictly JSON with keys overview, enemyUse, friendlyUse, derivedGaps, km5d.`
+                },
+                ...frameDataUrls.map(f => ({ type: 'image_url', image_url: { url: f.dataUrl } }))
               ];
+
+          const messages = isPingTest
+            ? [{ role: 'user', content: userContent }]
+            : [{ role: 'system', content: systemInstruction }, { role: 'user', content: userContent }];
 
           const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
@@ -1608,10 +2005,676 @@
               model: 'qwen/qwen3.8-27b',
               messages,
               temperature: 0.25,
-              max_tokens: isPingTest ? 16 : 650
+              max_tokens: isPingTest ? 16 : 950
             })
           });
-// ... existing code ... -->
+
+          if (!resp.ok) {
+            let errDetail = `HTTP ${resp.status}`;
+            try {
+              const errJson = await resp.json();
+              if (errJson?.error?.message) errDetail += `: ${errJson.error.message.slice(0, 65)}`;
+            } catch (e) {}
+            throw new Error(errDetail);
+          }
+
+          const data = await resp.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          if (isPingTest) return { ok: true };
+          return parseTerrainJson(content);
+        }
+
+        if (cleanKey.startsWith('AIza')) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const parts = isPingTest
+            ? [{ text: 'Reply with exact word: READY' }]
+            : [
+                { text: `${systemInstruction}\nAnalyze this ${mediaKind} (${frameDataUrls.length} frame(s)) and return strictly JSON with keys overview, enemyUse, friendlyUse, derivedGaps, km5d.` },
+                ...frameDataUrls.map(f => ({ inlineData: { mimeType: 'image/jpeg', data: f.rawBase64 } }))
+              ];
+
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: isPingTest ? 16 : 950 }
+            })
+          });
+
+          if (!resp.ok) {
+            let errDetail = `HTTP ${resp.status}`;
+            try {
+              const errJson = await resp.json();
+              if (errJson?.error?.message) errDetail += `: ${errJson.error.message.slice(0, 65)}`;
+            } catch (e) {}
+            throw new Error(errDetail);
+          }
+
+          const data = await resp.json();
+          const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (isPingTest) return { ok: true };
+          return parseTerrainJson(content);
+        }
+
+        throw new Error('Unrecognized Key Format');
+      }
+
+      function parseTerrainJson(rawText) {
+        const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start !== -1 && end !== -1) {
+          const parsed = JSON.parse(cleaned.slice(start, end + 1));
+          return {
+            overview: parsed.overview || 'Environment and sightlines assessed.',
+            enemyUse: parsed.enemyUse || 'Enemy ambush angles and blind spots evaluated.',
+            friendlyUse: parsed.friendlyUse || 'Friendly mobility, counter-mobility, ambush and gun emplacement sites mapped.',
+            derivedGaps: Array.isArray(parsed.derivedGaps) && parsed.derivedGaps.length
+              ? parsed.derivedGaps
+              : [
+                  'PIR-T1: Verify absence of concealed enemy observers/snipers in upper shadow pockets and high angles.',
+                  'PIR-T2: Check narrow choke points and culverts for command-detonated IEDs or obstacles.',
+                  'PIR-T3: Confirm reverse-slope dead ground is clear of stay-behind ambush elements.'
+                ],
+            km5d: parsed.km5d || 'DETECT, DETER, DENY, DELIVER, DESTROY posture staged.'
+          };
+        }
+        return {
+          overview: cleaned.slice(0, 220),
+          enemyUse: 'Enemy may use elevated shadow pockets, hard corners, and choke funnels for concealed observation and ambush.',
+          friendlyUse: 'Use masked lateral folds for mobility, block enemy withdrawal routes (counter-mobility), and site support weapons in defilade.',
+          derivedGaps: [
+            'PIR-T1: Validate or deny concealed enemy observation posts on dominant high features.',
+            'PIR-T2: Validate or deny IED/mining threat along canalized tracks and culverts.',
+            'PIR-T3: Confirm safe flank ingress and covered gun emplacement positions.'
+          ],
+          km5d: 'DETECT: Task S&R optics. DETER: Hold overwatch. DENY: Avoid exposed skylines. DELIVER/DESTROY: Engage from hard cover.'
+        };
+      }
+
+      document.getElementById('testKm5dEngineBtn').addEventListener('click', async () => {
+        const keyInput = document.getElementById('km5dEngineKeyInput').value.trim();
+        if (keyInput) Storage.set('km5d_engine_key', keyInput);
+        const activeKey = Storage.get('km5d_engine_key', '');
+        const statusEl = document.getElementById('km5dTestStatus');
+        statusEl.style.color = '#fcd34d';
+        statusEl.textContent = 'Testing live KM 5D Doctrine Engine connection...';
+
+        try {
+          await queryLiveKm5dVision(activeKey, [], true, 'TEST');
+          statusEl.style.color = '#6ee7b7';
+          statusEl.textContent = 'ENGINE CONNECTED (LIVE KM 5D VISION READY)';
+          document.getElementById('tMode').textContent = 'LIVE 5D';
+          showToast('Live KM 5D Vision Engine connected');
+        } catch (err) {
+          statusEl.style.color = '#fca5a5';
+          statusEl.textContent = `CONNECTION FAILED (${err.message || 'Network/CORS Blocked'})`;
+          showToast(`Engine test failed: ${err.message}`);
+        }
+      });
+
+      // Open Live Camera (enables both Snap Photo and Record Video)
+      document.getElementById('startCameraBtn').addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Live camera not supported here — use Photo/Video Upload inputs below');
+          return;
+        }
+        try {
+          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+          videoEl.srcObject = camStream;
+          videoEl.style.display = 'block';
+          document.getElementById('captureFrameBtn').disabled = false;
+          document.getElementById('recordVideoBtn').disabled = false;
+          showToast('Live camera ready for Photo or Video');
+        } catch (err) {
+          showToast('Camera permission blocked — use Photo/Video Upload inputs');
+        }
+      });
+
+      // Record Live Video Clip via MediaRecorder
+      document.getElementById('recordVideoBtn').addEventListener('click', function () {
+        if (!camStream) {
+          showToast('Open Live Camera first');
+          return;
+        }
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          return;
+        }
+
+        recordedChunks = [];
+        try {
+          mediaRecorder = new MediaRecorder(camStream);
+        } catch (e) {
+          showToast('Video recording unsupported in this browser — use Video Upload input');
+          return;
+        }
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recInterval);
+          document.getElementById('recLiveBadge').classList.remove('active');
+          this.textContent = 'Record Video';
+          this.classList.remove('btn-amber');
+          this.classList.add('btn-crimson');
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'video/webm' });
+          processVideoBlobOrFile(blob, `LIVE-VIDEO (${recSeconds}s)`);
+        };
+
+        recSeconds = 0;
+        document.getElementById('recTimerText').textContent = 'REC 00:00';
+        document.getElementById('recLiveBadge').classList.add('active');
+        this.textContent = 'Stop & Analyze';
+        this.classList.remove('btn-crimson');
+        this.classList.add('btn-amber');
+        mediaRecorder.start();
+
+        recInterval = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimerText').textContent = `REC 00:${String(recSeconds).padStart(2, '0')}`;
+          if (recSeconds >= 12 && mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+          }
+        }, 1000);
+        showToast('Recording video sweep... Tap Stop & Analyze when done');
+      });
+
+      // Extract 4 key frames across any video file/blob and run multi-frame analysis
+      function processVideoBlobOrFile(fileOrBlob, label) {
+        const tempVid = document.createElement('video');
+        tempVid.muted = true;
+        tempVid.playsInline = true;
+        const objUrl = URL.createObjectURL(fileOrBlob);
+        tempVid.src = objUrl;
+
+        tempVid.onloadedmetadata = async () => {
+          const dur = Number.isFinite(tempVid.duration) && tempVid.duration > 0 ? tempVid.duration : 2.0;
+          const timePoints = [0.15 * dur, 0.4 * dur, 0.65 * dur, 0.88 * dur];
+          const capturedFrames = [];
+          frameStripEl.innerHTML = '';
+
+          for (let idx = 0; idx < timePoints.length; idx++) {
+            await new Promise((resolve) => {
+              tempVid.currentTime = Math.min(dur - 0.05, Math.max(0, timePoints[idx]));
+              tempVid.onseeked = () => {
+                tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+                tCtx.drawImage(tempVid, 0, 0, tCanvas.width, tCanvas.height);
+                const comp = canvasToCompressedJpeg(tCanvas, 640, 0.7);
+                capturedFrames.push(comp);
+
+                const thumb = document.createElement('img');
+                thumb.src = comp.dataUrl;
+                thumb.className = 'frame-thumb';
+                thumb.alt = `Frame ${idx + 1}`;
+                frameStripEl.appendChild(thumb);
+                resolve();
+              };
+            });
+          }
+
+          frameStripEl.classList.add('active');
+          URL.revokeObjectURL(objUrl);
+          runTerrainAnalysisPipeline(label, 'VIDEO', capturedFrames);
+        };
+
+        tempVid.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          showToast('Could not decode video format — try MP4/WebM or Snap Photo');
+        };
+      }
+
+      document.getElementById('videoUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        showToast('Extracting key frames across video timeline...');
+        processVideoBlobOrFile(file, `VIDEO: ${file.name.slice(0, 14)}`);
+      });
+
+      function renderTerrainCards(label, sourceMode, isLive, fallbackReason, sections) {
+        const badgeEl = document.getElementById('terrainStatusTag');
+        if (isLive) {
+          badgeEl.className = 'tag tag-emerald';
+          badgeEl.style.boxShadow = '0 0 12px rgba(16, 185, 129, 0.45)';
+          badgeEl.textContent = `LIVE KM 5D (${sourceMode})`;
+          document.getElementById('tMode').textContent = 'LIVE 5D';
+        } else {
+          badgeEl.className = 'tag tag-amber';
+          badgeEl.style.boxShadow = 'none';
+          badgeEl.textContent = `OFFLINE 5D FALLBACK (${fallbackReason})`;
+          document.getElementById('tMode').textContent = 'LOCAL 5D';
+        }
+
+        const gapsHtml = sections.derivedGaps.map(g => `• ${g}`).join('<br/>');
+        latestEnemyTerrainGapsText =
+          `TERRAIN & SALUTE PIR GAPS (${label} | ${sourceMode}) — VALIDATE OR DENY: ` +
+          sections.derivedGaps.map(g => g.replace(/<[^>]+>/g, '')).join(' | ');
+
+        document.getElementById('terrainCardsOutput').innerHTML = `
+          <div class="intel-block">
+            <div class="intel-block-title" style="color: #67e8f9;">1. Grid Location, Relief &amp; Terrain Overview (${label})</div>
+            <div class="intel-block-body">${sections.overview}</div>
+          </div>
+
+          <div class="intel-block deception">
+            <div class="intel-block-title" style="color: #fca5a5;">2. Enemy Perspective — Enemy 5D, Mobility/Counter-Mobility, Protection &amp; Offense</div>
+            <div class="intel-block-body">${sections.enemyUse}</div>
+          </div>
+
+          <div class="intel-block tasking">
+            <div class="intel-block-title" style="color: #6ee7b7;">3. Friendly Perspective — Friendly 5D, Mobility/Counter-Mobility, Protection &amp; Offense</div>
+            <div class="intel-block-body">${sections.friendlyUse}</div>
+          </div>
+
+          <div class="intel-block gaps">
+            <div class="intel-block-title" style="color: #c4b5fd;">4. Derived Intelligence Gaps (PIRs) from Enemy Terrain &amp; SALUTE Threats</div>
+            <div class="intel-block-body">${gapsHtml}</div>
+          </div>
+
+          <div class="intel-block intent">
+            <div class="intel-block-title" style="color: #fcd34d;">5. Holistic KM 5D Action Prescription (Detect • Deter • Deny • Deliver • Destroy)</div>
+            <div class="intel-block-body">${sections.km5d}</div>
+          </div>
+        `;
+      }
+
+      // Live KM 5D Grid + SALUTE / Recon / Source Holistic Engine
+      async function queryLiveKm5dGridSalute(apiKey, payload) {
+        const cleanKey = (apiKey || '').trim();
+        if (!cleanKey) throw new Error('No Key Saved');
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw new Error('Device Offline');
+        }
+
+        const prompt =
+          'You are a Special Forces senior intelligence and operations planner applying KM 5D Doctrine (Detect, Deter, Deny, Deliver, Destroy). ' +
+          'Conduct a holistic terrain and tactical estimate for the following Grid Coordinates and SALUTE/Recon/Source report:\n' +
+          `- Grid / Coordinates: ${payload.gridLabel}\n` +
+          `- Dominant Terrain Profile: ${payload.terrainClass}\n` +
+          `- Report Classification: ${payload.reportClass}\n` +
+          `- S (Size): ${payload.S}\n` +
+          `- A (Activity): ${payload.A}\n` +
+          `- L (Location): ${payload.L}\n` +
+          `- U (Unit/Markings): ${payload.U}\n` +
+          `- T (Time): ${payload.T}\n` +
+          `- E (Equipment/Weapons): ${payload.E}\n` +
+          `- Additional Context: ${payload.notes}\n\n` +
+          'Return strictly valid JSON with exact keys:\n' +
+          '1. "overview": Detailed terrain relief, avenues of approach, choke points, visibility, cover & concealment at this grid.\n' +
+          '2. "enemyUse": Holistic Enemy Perspective covering Enemy 5D (Detect, Deter, Deny, Deliver, Destroy), Enemy Avenues of Approach, Enemy Mobility & Counter-Mobility (mines/IEDs/obstacles), Enemy Protection (reverse-slope/cover), and Enemy Offense (ambush sites, sniper/RPG/LMG hides).\n' +
+          '3. "friendlyUse": Holistic Friendly Perspective covering Friendly 5D (Detect, Deter, Deny, Deliver, Destroy), Masked Friendly Avenues of Approach, Friendly Mobility & Counter-Mobility (blocking enemy withdrawal/reinforcement), Friendly Protection (defilade/cover), and Friendly Offense (our gun/support weapon emplacements & hasty ambush sites).\n' +
+          '4. "derivedGaps": Array of 4-5 specific Priority Intelligence Requirements (PIRs) derived directly from how the enemy can exploit this terrain and SALUTE equipment against us, written as tasks for S&R teams to validate or deny.\n' +
+          '5. "km5d": Synchronized KM 5D execution sequence (Detect, Deter, Deny, Deliver, Destroy) + Ingress/Egress.';
+
+        if (cleanKey.startsWith('gsk_')) {
+          const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${cleanKey}`
+            },
+            body: JSON.stringify({
+              model: 'openai/gpt-oss-120b',
+              messages: [{ role: 'user', content: prompt }],
+              temperature: 0.25,
+              max_tokens: 1300
+            })
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const content = data?.choices?.[0]?.message?.content || '';
+          return parseTerrainJson(content);
+        }
+
+        if (cleanKey.startsWith('AIza')) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: 1300 }
+            })
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          return parseTerrainJson(content);
+        }
+
+        throw new Error('Unrecognized Key');
+      }
+
+      function runOfflineGridSaluteAnalysis(payload) {
+        const eqLow = `${payload.E} ${payload.A} ${payload.notes}`.toLowerCase();
+        const hasIed = /(ied|mine|culvert|disturbed soil|booby|bridge)/.test(eqLow);
+        const hasHeavy = /(rpg|hmg|lmg|mortar|atgm|sniper|crew-served)/.test(eqLow);
+        const hasUav = /(uav|drone|quadcopter|optics|night|thermal|vhf)/.test(eqLow);
+
+        const overview =
+          `<strong>Coordinates &amp; Profile:</strong> ${payload.gridLabel} (${payload.terrainClass}). ` +
+          `<strong>Avenues of Approach:</strong> Primary valley/track axis creates a high-speed canalized avenue with restricted lateral maneuver, flanked by elevated ridge/fold secondary avenues offering covered infiltration. ` +
+          `<strong>Cover &amp; Concealment:</strong> Reverse slopes, rock outcrops, and vegetation breaks provide strong defilade protection, while narrow saddles and culverts form critical tactical choke points.`;
+
+        const enemyUse =
+          `<strong>• Enemy Avenues &amp; Mobility/Counter-Mobility:</strong> Enemy (${payload.S}) uses concealed rear-slope tracks for lateral reinforcement while employing ${hasIed ? 'suspected command-detonated IEDs/mines at culverts and narrow defiles' : 'natural choke points and obstacles'} to canalize and halt our movement.<br/>` +
+          `<strong>• Enemy Protection &amp; Offense:</strong> Main body shelters in reverse-slope dug-in pits protected from direct frontal fire, while forward elements site ${hasHeavy ? payload.E : 'RPG/LMG pairs'} in camouflaged flank hides to initiate an L-shaped ambush.<br/>` +
+          `<strong>• Enemy 5D Posture:</strong> <em>Detect:</em> ${hasUav ? 'Quadcopter UAV, night optics & ridge spotters' : 'High-ground lookouts'}. <em>Deter:</em> Standoff sniper/IED threat to stall friendly tempo. <em>Deny:</em> Block friendly high-ground observation & culvert passage. <em>Deliver:</em> Concentrated RPG/LMG/IED burst into kill zone. <em>Destroy:</em> Attempt to fix and overwhelm lead patrol element before QRT arrives.`;
+
+        const friendlyUse =
+          `<strong>• Friendly Avenues &amp; Mobility/Counter-Mobility:</strong> Avoid the canalized primary track/culvert; infiltrate via masked lateral ridge folds (covered avenue of approach). Establish counter-mobility cut-off teams on the enemy's rear gully to block withdrawal and reinforcement.<br/>` +
+          `<strong>• Friendly Protection &amp; Offense:</strong> Site our support weapons (LMG/AGS/Carl Gustaf) in defilade flank gun emplacements with interlocking fields of fire dominating the saddle, and establish a concealed friendly ambush along the enemy's exfiltration route.<br/>` +
+          `<strong>• Friendly 5D Posture:</strong> <em>Detect:</em> Task S&R optics/thermal from flank vantage onto reverse slope. <em>Deter:</em> Mask main-body movement with strict RF/light silence. <em>Deny:</em> Refuse enemy kill zone & neutralize enemy UAV/spotter sightlines. <em>Deliver:</em> Suppress confirmed enemy hides from flank gun emplacements. <em>Destroy:</em> Assault and clear isolated enemy pits via coordinated flank bound.`;
+
+        const derivedGaps = [
+          `<strong>PIR-G1 (Reverse-Slope &amp; Dug-In Strength):</strong> Validate or deny exact headcount and overhead cover of enemy pits behind ${payload.L}.`,
+          `<strong>PIR-G2 (Counter-Mobility / IED Threat):</strong> ${hasIed ? 'Physically verify suspected IED/disturbed soil at the approach culvert and identify bypass lanes.' : 'Check narrow choke points and culverts for unrecorded mines or obstacles.'}`,
+          `<strong>PIR-G3 (Heavy Weapons &amp; Overwatch Hides):</strong> Pinpoint exact firing arcs and blind spots of ${hasHeavy ? payload.E : 'enemy crew-served weapons'} on the flanking crests.`,
+          `<strong>PIR-G4 (UAS / EW &amp; Night Capability):</strong> ${hasUav ? 'Confirm enemy quadcopter launch point, VHF frequency/relay, and night-optic coverage.' : 'Verify whether enemy possesses thermal/night optics or drone spotters.'}`,
+          `<strong>PIR-G5 (Friendly Gun &amp; Ambush Siting):</strong> Confirm covered ingress and clear fields of fire for our flank support-weapon emplacements.`
+        ];
+
+        const km5d =
+          `<strong>1. DETECT:</strong> Push PIR-G1 to PIR-G5 to S&R teams for two-angle flank observation before main-body entry. ` +
+          `<strong>2. DETER:</strong> Hold main body in concealed assembly area; stage QRT Alpha/Bravo on 5-min notice. ` +
+          `<strong>3. DENY:</strong> Bypass the mined culvert/kill zone; deny enemy aerial/ridge observation. ` +
+          `<strong>4. DELIVER:</strong> Occupy flank defilade gun emplacements and deliver synchronized suppressive fire onto confirmed enemy hides. ` +
+          `<strong>5. DESTROY:</strong> Execute flanked assault to clear the ridge saddle while cut-off group blocks enemy egress.`;
+
+        return { overview, enemyUse, friendlyUse, derivedGaps, km5d };
+      }
+
+      document.getElementById('analyzeGridSaluteBtn').addEventListener('click', async () => {
+        syncGridMapPreview();
+        const payload = {
+          gridLabel: activeGridState.displayLabel,
+          reportClass: document.getElementById('saluteReportClass').value,
+          terrainClass: document.getElementById('saluteTerrainClass').value,
+          S: document.getElementById('saluteS').value.trim() || 'Unknown size',
+          A: document.getElementById('saluteA').value.trim() || 'Unknown activity',
+          L: document.getElementById('saluteL').value.trim() || activeGridState.raw,
+          U: document.getElementById('saluteU').value.trim() || 'Unidentified unit',
+          T: document.getElementById('saluteT').value.trim() || nowStamp(),
+          E: document.getElementById('saluteE').value.trim() || 'Small arms / unknown equipment',
+          notes: document.getElementById('saluteExtraNotes').value.trim()
+        };
+
+        document.getElementById('snrGridTarget').value = payload.L.toUpperCase();
+        const badgeEl = document.getElementById('terrainStatusTag');
+        badgeEl.className = 'tag tag-violet';
+        badgeEl.textContent = 'ANALYZING GRID & SALUTE...';
+
+        const savedEngineKey = Storage.get('km5d_engine_key', '').trim();
+        if (savedEngineKey) {
+          try {
+            const liveSections = await queryLiveKm5dGridSalute(savedEngineKey, payload);
+            renderTerrainCards(`${payload.gridLabel} (${payload.reportClass})`, 'GRID + SALUTE', true, '', liveSections);
+            pushFeed('intel', `KM 5D GRID+SALUTE FUSION @ ${payload.gridLabel}`, `${payload.reportClass}: ${payload.S} — ${payload.A}`);
+            showToast('Live KM 5D Grid + SALUTE holistic estimate complete');
+            return;
+          } catch (err) {
+            const reason = err && err.message ? err.message : 'Network/API Error';
+            const offlineSections = runOfflineGridSaluteAnalysis(payload);
+            renderTerrainCards(`${payload.gridLabel} (${payload.reportClass})`, 'GRID + SALUTE', false, reason, offlineSections);
+            pushFeed('intel', `OFFLINE 5D GRID+SALUTE @ ${payload.gridLabel}`, `${payload.reportClass}: ${payload.S} — ${payload.A}`);
+            showToast(`Holistic Grid + SALUTE estimate ready (${reason})`);
+            return;
+          }
+        }
+
+        const offlineSections = runOfflineGridSaluteAnalysis(payload);
+        renderTerrainCards(`${payload.gridLabel} (${payload.reportClass})`, 'GRID + SALUTE', false, 'No Key Saved', offlineSections);
+        pushFeed('intel', `KM 5D GRID+SALUTE @ ${payload.gridLabel}`, `${payload.reportClass}: ${payload.S} — ${payload.A}`);
+        showToast('Holistic Grid + SALUTE 5D terrain estimate ready');
+      });
+
+      document.getElementById('pushGridGapsSnrBtn').addEventListener('click', () => {
+        document.getElementById('snrTaskDetails').value = latestEnemyTerrainGapsText;
+        pushFeed('intel', `GRID SALUTE PIR GAPS → S&R TEAMS`, latestEnemyTerrainGapsText);
+        activateTab('mod-snr');
+        showToast('Grid + SALUTE PIR gaps pushed to S&R Teams to validate/deny');
+      });
+
+      async function runTerrainAnalysisPipeline(label, mediaKind, preExtractedFrames) {
+        const w = tCanvas.width;
+        const h = tCanvas.height;
+        const px = tCtx.getImageData(0, 0, w, h).data;
+        let lumTotal = 0, minL = 255, maxL = 0, greenCnt = 0, earthCnt = 0;
+        const n = w * h;
+
+        for (let i = 0; i < px.length; i += 4) {
+          const r = px[i], g = px[i + 1], b = px[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          lumTotal += lum;
+          if (lum < minL) minL = lum;
+          if (lum > maxL) maxL = lum;
+          if (g > r * 1.07 && g > b * 1.04 && g > 42) greenCnt++;
+          else if (r >= g && g >= b && lum > 35 && lum < 215) earthCnt++;
+        }
+
+        const avgLum = Math.round(lumTotal / n);
+        const contrast = Math.round(maxL - minL);
+        const vegPct = Math.round((greenCnt / n) * 100);
+        const earthPct = Math.round((earthCnt / n) * 100);
+
+        document.getElementById('tLum').textContent = `${avgLum}/255`;
+        document.getElementById('tCon').textContent = mediaKind === 'VIDEO' ? `${contrast} (4-FRM)` : `${contrast}`;
+        document.getElementById('tVeg').textContent = `${vegPct}%V / ${earthPct}%E`;
+
+        const frames = preExtractedFrames && preExtractedFrames.length
+          ? preExtractedFrames
+          : [canvasToCompressedJpeg(tCanvas, 720, 0.75)];
+
+        const savedEngineKey = Storage.get('km5d_engine_key', '').trim();
+        const badgeEl = document.getElementById('terrainStatusTag');
+        badgeEl.className = 'tag tag-violet';
+        badgeEl.textContent = mediaKind === 'VIDEO' ? 'ANALYZING 4 VIDEO KEY-FRAMES...' : 'ANALYZING PHOTO...';
+
+        if (savedEngineKey) {
+          try {
+            const liveSections = await queryLiveKm5dVision(savedEngineKey, frames, false, mediaKind);
+            renderTerrainCards(label, `LIVE KM 5D ${mediaKind}`, true, '', liveSections);
+            showToast(`Live KM 5D ${mediaKind} analysis complete`);
+            return;
+          } catch (err) {
+            const reason = err && err.message ? err.message : 'Network/API Error';
+            runLocalPixelFallback(label, mediaKind, avgLum, contrast, vegPct, earthPct, reason);
+            showToast(`Fallback to local pixel scan (${reason})`);
+            return;
+          }
+        }
+
+        runLocalPixelFallback(label, mediaKind, avgLum, contrast, vegPct, earthPct, 'No Key Saved');
+        showToast(`Offline ${mediaKind.toLowerCase()} pixel scan complete`);
+      }
+
+      function runLocalPixelFallback(label, mediaKind, avgLum, contrast, vegPct, earthPct, reason) {
+        const overview = `${mediaKind === 'VIDEO' ? 'Multi-frame video sweep analyzed across 4 timeline checkpoints. ' : ''}` +
+          (contrast > 125
+            ? 'Advantage: High relief/structural contrast indicates pronounced folds, hard cover, and dead ground for masked movement. Disadvantage: Deep shadow pockets create blind spots.'
+            : 'Advantage: Open sightlines allow early visual detection across foreground. Disadvantage: Limited natural defilade; high exposure risk during movement.');
+
+        const enemyUse =
+          'Enemy can exploit elevated crests, structural corners, tree-line edges, and narrow track funnels for concealed sniper pairs, LMG/RPG overwatch, and command-detonated IEDs at culverts while hiding reserve elements in reverse-slope dead ground.';
+
+        const friendlyUse =
+          '<strong>Mobility &amp; Counter-Mobility:</strong> Advance via masked lateral folds/shadow lines while blocking enemy lateral reinforcement and withdrawal corridors with mines/overwatch. ' +
+          '<strong>Our Ambush &amp; Gun Emplacements:</strong> Site our LMG/AGS/Carl Gustaf support weapons in defilade flank positions with interlocking arcs covering enemy egress lanes, and establish an L-shaped hasty ambush along enemy approach gullies.';
+
+        const derivedGaps = [
+          '<strong>PIR-T1 (Enemy Overwatch Hides):</strong> Validate or deny presence of enemy sniper/spotter pairs concealed on upper crests, rooftops, or tree-line edges.',
+          '<strong>PIR-T2 (Reverse-Slope &amp; Dead Ground):</strong> Validate or deny stay-behind enemy reserve elements hidden inside deep shadow pockets and gullies.',
+          '<strong>PIR-T3 (Choke Points &amp; IEDs):</strong> Validate or deny command-wire/pressure IEDs or obstacles at narrow funnels, bridges, and culverts.',
+          '<strong>PIR-T4 (Friendly Gun &amp; Ambush Sites):</strong> Confirm clear fields of fire and covered ingress/egress for our planned flank gun emplacements.'
+        ];
+
+        const km5d =
+          'DETECT: Push derived terrain PIRs to S&R teams before main-body entry. DETER: Establish marksman/support weapon overwatch in defilade. DENY: Refuse canalized kill zones and deny enemy observation. DELIVER: Suppress confirmed enemy hides from flank gun emplacements. DESTROY: Assault and clear isolated enemy positions via coordinated flank bound.';
+
+        renderTerrainCards(label, `OFFLINE PIXEL FALLBACK (${reason})`, false, reason, {
+          overview,
+          enemyUse,
+          friendlyUse,
+          derivedGaps,
+          km5d
+        });
+      }
+
+      document.getElementById('captureFrameBtn').addEventListener('click', () => {
+        if (!camStream) return;
+        frameStripEl.classList.remove('active');
+        tCtx.drawImage(videoEl, 0, 0, tCanvas.width, tCanvas.height);
+        runTerrainAnalysisPipeline('LIVE-PHOTO', 'PHOTO', null);
+      });
+
+      document.getElementById('photoUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        frameStripEl.classList.remove('active');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+            tCtx.drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
+            runTerrainAnalysisPipeline(file.name.slice(0, 14), 'PHOTO', null);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('loadSampleTerrainBtn').addEventListener('click', () => {
+        frameStripEl.classList.remove('active');
+        const w = tCanvas.width, h = tCanvas.height;
+        const g = tCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#1e293b');
+        g.addColorStop(0.45, '#15803d');
+        g.addColorStop(1, '#292524');
+        tCtx.fillStyle = g;
+        tCtx.fillRect(0, 0, w, h);
+
+        tCtx.fillStyle = '#14532d';
+        tCtx.beginPath();
+        tCtx.moveTo(0, 150);
+        tCtx.lineTo(190, 85);
+        tCtx.lineTo(410, 125);
+        tCtx.lineTo(w, 75);
+        tCtx.lineTo(w, h);
+        tCtx.lineTo(0, h);
+        tCtx.closePath();
+        tCtx.fill();
+
+        tCtx.fillStyle = '#090e17';
+        tCtx.fillRect(110, 180, 80, 45);
+        tCtx.fillRect(430, 160, 90, 50);
+
+        runTerrainAnalysisPipeline('RIDGE-SAMPLE', 'PHOTO', null);
+      });
+
+      document.getElementById('captureGpsMapsBtn').addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showToast('GPS unavailable on this browser');
+          return;
+        }
+        document.getElementById('gpsReadoutLine').textContent = 'GPS: Acquiring satellite lock...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lon = pos.coords.longitude.toFixed(5);
+            document.getElementById('gpsReadoutLine').textContent = `GPS LOCKED: ${lat}N, ${lon}E (±${Math.round(pos.coords.accuracy)}m)`;
+            document.getElementById('sosCoordsField').value = `${lat}N, ${lon}E`;
+            window.open(`https://www.google.com/maps/@${lat},${lon},16z/data=!3m1!1e3`, '_blank', 'noopener');
+          },
+          () => {
+            document.getElementById('gpsReadoutLine').textContent = 'GPS: Location permission denied or indoors.';
+            showToast('Enable location permissions for GPS & Maps');
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      document.getElementById('pushTerrainSnrBtn').addEventListener('click', () => {
+        document.getElementById('snrTaskDetails').value = latestEnemyTerrainGapsText;
+        pushFeed('intel', 'ENEMY TERRAIN PIR GAPS → S&R TEAMS', latestEnemyTerrainGapsText);
+        activateTab('mod-snr');
+        showToast('Enemy-terrain PIR gaps pushed to S&R Teams to validate/deny');
+      });
+
+      // ====================================================================
+      // TAB 3: S&R & INGRESS (DISPATCH + INCOMING S&R REPORT LOGGER)
+      // ====================================================================
+      document.getElementById('smsSnrTaskBtn').addEventListener('click', () => {
+        const det = document.getElementById('snrDetachment').value;
+        const prio = document.getElementById('snrPriority').value;
+        const grid = document.getElementById('snrGridTarget').value;
+        const body = document.getElementById('snrTaskDetails').value.trim();
+        const full = `[${prio}] S&R GAP VALIDATION → ${det} @ ${grid}: ${body}`;
+        pushFeed('info', `S&R TASKING DISPATCHED → ${det}`, full);
+        const recLead = units.find(u => u.id === 'maj2') || units[0];
+        window.location.href = `sms:${recLead.phone}?body=${encodeURIComponent(full)}`;
+      });
+
+      document.getElementById('copySnrTaskBtn').addEventListener('click', () => {
+        const det = document.getElementById('snrDetachment').value;
+        const prio = document.getElementById('snrPriority').value;
+        const grid = document.getElementById('snrGridTarget').value;
+        const body = document.getElementById('snrTaskDetails').value.trim();
+        const full = `[${prio}] S&R GAP VALIDATION → ${det} @ ${grid}: ${body}`;
+        const ta = document.createElement('textarea');
+        ta.value = full;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        pushFeed('info', `S&R TASKING LOGGED → ${det}`, full);
+        showToast('S&R gap validation order copied & logged');
+      });
+
+      document.querySelectorAll('.verdict-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.verdict;
+          const team = document.getElementById('snrReplyTeam').value;
+          const channel = document.getElementById('snrReplyChannel').value;
+          const msg = document.getElementById('snrIncomingMsgInput').value.trim() ||
+            (v === 'GO' ? 'Area & terrain gaps checked; zero enemy contact; lane clear for entry.'
+              : v === 'NOGO' ? 'Hostile ambush/threat confirmed in sector; do NOT enter.'
+              : 'Observation ongoing; further verification required before movement.');
+
+          const banner = document.getElementById('clearanceBanner');
+          const badge = document.getElementById('snrHeaderBadge');
+          const ts = nowStamp();
+          banner.className = 'verdict-banner';
+
+          if (v === 'GO') {
+            banner.classList.add('go');
+            banner.innerHTML = `✅ INCOMING S&amp;R VERDICT: GO (CLEAR TO ENTER) — Reported by ${team} via ${channel} @ ${ts}<br/><span style="font-weight:600; font-size:0.78rem;">"${msg}"</span>`;
+            badge.className = 'tag tag-emerald';
+            badge.textContent = `VERIFIED GO • ${ts}`;
+            pushFeed('ack', `${team} [${channel}] → VERDICT: GO`, msg);
+          } else if (v === 'NOGO') {
+            banner.classList.add('nogo');
+            banner.innerHTML = `🚨 INCOMING S&amp;R VERDICT: NO-GO (HOSTILE THREAT / DO NOT ENTER) — Reported by ${team} via ${channel} @ ${ts}<br/><span style="font-weight:600; font-size:0.78rem;">"${msg}"</span>`;
+            badge.className = 'tag tag-crimson';
+            badge.textContent = `VERIFIED NO-GO • ${ts}`;
+            pushFeed('alert', `${team} [${channel}] → VERDICT: NO-GO`, msg);
+          } else {
+            banner.innerHTML = `⏳ INCOMING S&amp;R VERDICT: HOLD (CAUTION / AWAITING CLEARANCE) — Reported by ${team} via ${channel} @ ${ts}<br/><span style="font-weight:600; font-size:0.78rem;">"${msg}"</span>`;
+            badge.className = 'tag tag-amber';
+            badge.textContent = `VERIFIED HOLD • ${ts}`;
+            pushFeed('info', `${team} [${channel}] → VERDICT: HOLD`, msg);
+          }
+          showToast(`Logged ${team} reply (${v})`);
+        });
+      });
+
+      document.querySelectorAll('.chk-row').forEach(row => {
+        row.addEventListener('click', () => row.classList.toggle('done'));
+      });
+
       // ====================================================================
       // TAB 4: 5D & BOS INTEL (COUNTER-DECEPTION, PIRs & TASKING ELEMENTS)
       // ====================================================================
@@ -1735,7 +2798,6 @@
         const hasHeavyWpn = /(rpg|lmg|hmg|mortar|sniper|ied|mine|disturbed soil|culvert)/.test(low);
         const hasUavOrEw = /(drone|quadcopter|uav|burst|radio|jam|signal|chatter)/.test(low);
 
-        // 1. Counter-Deception & Skepticism Assessment
         let deceptionRisk = liveIntel?.deceptionRisk || 'MODERATE — VERIFY BEFORE COMMITTING';
         let deceptionBadgeClass = 'tag tag-amber';
         let deceptionBody = liveIntel?.deceptionBody || '';
@@ -1765,7 +2827,6 @@
         badgeEl.className = deceptionBadgeClass;
         badgeEl.textContent = `${deceptionRisk} [${engineLabel}]`;
 
-        // 2. Known Enemy Intent & Most Likely COA
         const intentSummary = liveIntel?.intentSummary || (claimsEmptyOrSafe
           ? 'Suspected deception/lure operation intended to induce hasty, unguarded friendly movement along a canalized track into a prepared ambush.'
           : hasHeavyWpn
@@ -1774,7 +2835,6 @@
 
         const mlcoa = liveIntel?.mlcoa || 'MLCOA: Enemy maintains concealed observation on primary approaches, triggers standoff/IED contact if friendly forces enter canalized terrain, and exfiltrates along dead-ground gullies.';
 
-        // 3. Missing Information Gaps (PIRs)
         const pirList = Array.isArray(liveIntel?.pirs) && liveIntel.pirs.length ? liveIntel.pirs : [
           '<strong>PIR-1 (Reverse-Slope & Depth):</strong> Exact strength, weapons, and disposition of any stay-behind or reserve element concealed behind the ridge crest or inside the scrub gully.',
           '<strong>PIR-2 (Counter-Mobility / IEDs):</strong> Physical verification of culverts, bridge abutments, and narrow track funnels for command-wire/pressure IEDs or booby traps.',
@@ -1783,7 +2843,6 @@
           '<strong>PIR-5 (Flank Reinforcement & Egress):</strong> Identification of enemy reinforcement lanes and withdrawal corridors on the unguarded flanks.'
         ];
 
-        // 4. Tasking Elements Action Plan (How to Task)
         const taskingPlan = Array.isArray(liveIntel?.taskings) && liveIntel.taskings.length ? liveIntel.taskings : [
           '<strong>S&amp;R Detachments (S&amp;R Team 1 &amp; 2):</strong> Task via covert flank ingress to establish two-angle optical/thermal overwatch on the reverse slope and inspect culverts/choke points from standoff distance without silhouette exposure.',
           '<strong>Technical / EW &amp; Drone Overwatch:</strong> Task mini-UAV/thermal sweep over dead-ground gullies and conduct passive RF direction-finding to geolocate burst transmitters and drone controllers.',
@@ -1800,7 +2859,6 @@
           `MISSING INFORMATION GAPS (PIRs):\n${pirList.map(p => '- ' + p.replace(/<[^>]+>/g, '')).join('\n')}\n\n` +
           `TASKING ELEMENTS ACTION PLAN:\n${taskingPlan.map(t => '- ' + t.replace(/<[^>]+>/g, '')).join('\n')}`;
 
-        // 5. 5D & Reverse 5D Matrices
         const matrix5D = liveIntel?.matrix5d || {
           detect: 'Deploy multi-angle S&R optics, thermal sensors, and passive RF scanning onto blind spots and reverse slopes.',
           deter: 'Mask friendly main-body strength while projecting unpredictable patrol timings and active sniper overwatch.',
@@ -1817,7 +2875,6 @@
           destroy: 'Enemy intent to isolate a lead patrol element before QRT reinforcement can link up.'
         };
 
-        // 6. BOS Assessment
         const bosData = liveIntel?.bos || {
           intel: `Corroboration: ${corrob}. High intelligence gap on reverse-slope strength and RF/UAS control.`,
           maneuver: 'Avoid direct frontal/track entry; maneuver strictly via masked flank high ground after S&R clearance.',
@@ -1906,554 +2963,6 @@
         showToast('Full PIR Gap & Tasking Report copied to clipboard');
       });
 
-          if (!resp.ok) {
-            let errDetail = `HTTP ${resp.status}`;
-            try {
-              const errJson = await resp.json();
-              if (errJson && errJson.error && errJson.error.message) {
-                errDetail += `: ${errJson.error.message.slice(0, 60)}`;
-              }
-            } catch (e) {}
-            throw new Error(errDetail);
-          }
-
-          const data = await resp.json();
-          const content = data?.choices?.[0]?.message?.content || '';
-          if (isPingTest) return { ok: true };
-          return parseVisionJson(content);
-        }
-
-        if (cleanKey.startsWith('AIza')) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cleanKey)}`;
-          const parts = isPingTest
-            ? [{ text: 'Reply with exact word: READY' }]
-            : [
-                { text: `${systemInstruction}\nAnalyze this image and return strictly JSON with keys advantages, cover, emplacements, km5d.` },
-                { inlineData: { mimeType: 'image/jpeg', data: base64Obj.rawBase64 } }
-              ];
-
-          const resp = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { temperature: 0.25, maxOutputTokens: isPingTest ? 16 : 650 }
-            })
-          });
-
-          if (!resp.ok) {
-            let errDetail = `HTTP ${resp.status}`;
-            try {
-              const errJson = await resp.json();
-              if (errJson && errJson.error && errJson.error.message) {
-                errDetail += `: ${errJson.error.message.slice(0, 60)}`;
-              }
-            } catch (e) {}
-            throw new Error(errDetail);
-          }
-
-          const data = await resp.json();
-          const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (isPingTest) return { ok: true };
-          return parseVisionJson(content);
-        }
-
-        throw new Error('Unrecognized Key Format');
-      }
-
-      function parseVisionJson(rawText) {
-        const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-        const start = cleaned.indexOf('{');
-        const end = cleaned.lastIndexOf('}');
-        if (start !== -1 && end !== -1) {
-          const parsed = JSON.parse(cleaned.slice(start, end + 1));
-          return {
-            advantages: parsed.advantages || 'Environment assessed.',
-            cover: parsed.cover || 'Cover and concealment evaluated.',
-            emplacements: parsed.emplacements || 'Blind spots and potential threat angles mapped.',
-            km5d: parsed.km5d || 'Detect, Deter, Deny, Deliver, Destroy posture staged.'
-          };
-        }
-        return {
-          advantages: cleaned.slice(0, 220),
-          cover: 'See primary live KM 5D assessment above.',
-          emplacements: 'Inspect shadow pockets, doorways/apertures, and high angles.',
-          km5d: 'DETECT: Maintain optical watch. DETER: Hold overwatch. DENY: Avoid exposed silhouettes. DELIVER/DESTROY: Engage from hard cover.'
-        };
-      }
-
-      // 1-Tap Test Engine Connection button
-      document.getElementById('testKm5dEngineBtn').addEventListener('click', async () => {
-        const keyInput = document.getElementById('km5dEngineKeyInput').value.trim();
-        if (keyInput) Storage.set('km5d_engine_key', keyInput);
-        const activeKey = Storage.get('km5d_engine_key', '');
-        const statusEl = document.getElementById('km5dTestStatus');
-        statusEl.style.color = '#fcd34d';
-        statusEl.textContent = 'Testing live KM 5D Doctrine Engine connection...';
-
-        try {
-          await queryLiveKm5dVision(activeKey, null, true);
-          statusEl.style.color = '#6ee7b7';
-          statusEl.textContent = 'ENGINE CONNECTED (LIVE KM 5D VISION READY)';
-          document.getElementById('tMode').textContent = 'LIVE 5D';
-          showToast('Live KM 5D Vision Engine connected');
-        } catch (err) {
-          statusEl.style.color = '#fca5a5';
-          statusEl.textContent = `CONNECTION FAILED (${err.message || 'Network/CORS Blocked'})`;
-          showToast(`Engine test failed: ${err.message}`);
-        }
-      });
-
-      document.getElementById('startCameraBtn').addEventListener('click', async () => {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('Live camera not supported here — use Photo Upload button below');
-          return;
-        }
-        try {
-          camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-          videoEl.srcObject = camStream;
-          videoEl.style.display = 'block';
-          document.getElementById('captureFrameBtn').disabled = false;
-          showToast('Live camera active');
-        } catch (err) {
-          showToast('Camera permission blocked — use Photo Upload input');
-        }
-      });
-
-      function renderTerrainCards(label, sourceMode, isLive, fallbackReason, sections) {
-        const badgeEl = document.getElementById('terrainStatusTag');
-        if (isLive) {
-          badgeEl.className = 'tag tag-emerald';
-          badgeEl.style.boxShadow = '0 0 12px rgba(16, 185, 129, 0.45)';
-          badgeEl.textContent = 'LIVE KM 5D VISION ENGINE';
-          document.getElementById('tMode').textContent = 'LIVE 5D';
-        } else {
-          badgeEl.className = 'tag tag-amber';
-          badgeEl.style.boxShadow = 'none';
-          badgeEl.textContent = `OFFLINE PIXEL FALLBACK (Reason: ${fallbackReason})`;
-          document.getElementById('tMode').textContent = 'PIXEL 5D';
-        }
-
-        document.getElementById('terrainCardsOutput').innerHTML = `
-          <div class="intel-block">
-            <div class="intel-block-title" style="color: #67e8f9;">1. Terrain / Environment Advantages &amp; Disadvantages (${label})</div>
-            <div class="intel-block-body">${sections.advantages}</div>
-          </div>
-          <div class="intel-block tasking">
-            <div class="intel-block-title" style="color: #6ee7b7;">2. Cover, Concealment &amp; Camouflage</div>
-            <div class="intel-block-body">${sections.cover}</div>
-          </div>
-          <div class="intel-block deception">
-            <div class="intel-block-title" style="color: #fca5a5;">3. Possible Enemy Emplacements &amp; Ambush / Blind-Spot Zones</div>
-            <div class="intel-block-body">${sections.emplacements}</div>
-          </div>
-          <div class="intel-block gaps">
-            <div class="intel-block-title" style="color: #c4b5fd;">4. KM 5D Tactical Prescription &amp; Ingress / Egress</div>
-            <div class="intel-block-body">${sections.km5d}</div>
-          </div>
-        `;
-
-        latestTerrainReportText = `[${sourceMode} | ${label}] ${sections.emplacements} ${sections.km5d}`;
-      }
-
-      async function analyzeTerrainCanvas(label) {
-        const w = tCanvas.width;
-        const h = tCanvas.height;
-        const px = tCtx.getImageData(0, 0, w, h).data;
-        let lumTotal = 0, minL = 255, maxL = 0, greenCnt = 0, earthCnt = 0;
-        const n = w * h;
-
-        for (let i = 0; i < px.length; i += 4) {
-          const r = px[i], g = px[i + 1], b = px[i + 2];
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          lumTotal += lum;
-          if (lum < minL) minL = lum;
-          if (lum > maxL) maxL = lum;
-          if (g > r * 1.07 && g > b * 1.04 && g > 42) greenCnt++;
-          else if (r >= g && g >= b && lum > 35 && lum < 215) earthCnt++;
-        }
-
-        const avgLum = Math.round(lumTotal / n);
-        const contrast = Math.round(maxL - minL);
-        const vegPct = Math.round((greenCnt / n) * 100);
-        const earthPct = Math.round((earthCnt / n) * 100);
-
-        document.getElementById('tLum').textContent = `${avgLum}/255`;
-        document.getElementById('tCon').textContent = `${contrast}`;
-        document.getElementById('tVeg').textContent = `${vegPct}%V / ${earthPct}%E`;
-
-        const savedEngineKey = Storage.get('km5d_engine_key', '').trim();
-        const badgeEl = document.getElementById('terrainStatusTag');
-        badgeEl.className = 'tag tag-violet';
-        badgeEl.textContent = 'ANALYZING FRAME...';
-
-        if (savedEngineKey) {
-          try {
-            const compressed = getCompressedBase64Jpeg();
-            const liveSections = await queryLiveKm5dVision(savedEngineKey, compressed, false);
-            renderTerrainCards(label, 'LIVE KM 5D VISION ENGINE', true, '', liveSections);
-            showToast('Live KM 5D Vision analysis complete');
-            return;
-          } catch (err) {
-            const reason = err && err.message ? err.message : 'Network/API Error';
-            runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, reason);
-            showToast(`Fallback to local pixel scan (${reason})`);
-            return;
-          }
-        }
-
-        runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, 'No Key Saved');
-        showToast('Offline pixel terrain scan complete');
-      }
-
-      function runLocalPixelFallback(label, avgLum, contrast, vegPct, earthPct, reason) {
-        const advText = contrast > 125
-          ? 'Advantage: High relief contrast indicates pronounced folds, boulders, and dead ground usable for masked lateral bounds. Disadvantage: Deep shadow pockets create blind spots for ambushers.'
-          : 'Advantage: Open sightlines allow early visual detection across foreground. Disadvantage: Limited natural defilade; high skyline exposure risk during daylight movement.';
-
-        const coverText = `Ballistic Cover: ${contrast > 125 ? 'Rocky outcrops, embankments, and terrain folds offer solid hard cover.' : 'Minimal hard cover; utilize micro-depressions and staggered dispersion.'} Concealment & Camouflage: ${vegPct >= 22 ? `Moderate/dense foliage (${vegPct}%) supports woodland/olive disruptive camouflage; break weapon/head silhouettes.` : `Sparse foliage (${vegPct}%) and ${earthPct}% earth/rock tone require muted earth/slate camouflage and low-crawl/shadow-line movement.`}`;
-
-        const emplacementText = 'Probable Enemy Positions: Upper ridge crests, tree-line edges, boulder clusters, and track culverts offer ideal hides for sniper pairs, LMG/RPG overwatch, and command-detonated IEDs in narrow funnels.';
-
-        const km5dText = 'DETECT: Task S&R eyes onto upper crest & dead-ground gully. DETER: Establish marksman overwatch before moving main body. DENY: Avoid skyline silhouettes and canalized tracks. DELIVER: Suppress suspected firing slits from flank defilade if contacted. DESTROY: Clear hostile strongpoints via coordinated flank assault. INGRESS/EGRESS: Use masked lateral fold for ingress; designate rear covered gully as primary egress RV.';
-
-        renderTerrainCards(label, `OFFLINE PIXEL FALLBACK (${reason})`, false, reason, {
-          advantages: advText,
-          cover: coverText,
-          emplacements: emplacementText,
-          km5d: km5dText
-        });
-      }
-
-      document.getElementById('captureFrameBtn').addEventListener('click', () => {
-        if (!camStream) return;
-        tCtx.drawImage(videoEl, 0, 0, tCanvas.width, tCanvas.height);
-        analyzeTerrainCanvas('LIVE-CAM');
-      });
-
-      document.getElementById('photoUploadInput').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
-            tCtx.drawImage(img, 0, 0, tCanvas.width, tCanvas.height);
-            analyzeTerrainCanvas(file.name.slice(0, 14));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('loadSampleTerrainBtn').addEventListener('click', () => {
-        const w = tCanvas.width, h = tCanvas.height;
-        const g = tCtx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#1e293b');
-        g.addColorStop(0.45, '#15803d');
-        g.addColorStop(1, '#292524');
-        tCtx.fillStyle = g;
-        tCtx.fillRect(0, 0, w, h);
-
-        tCtx.fillStyle = '#14532d';
-        tCtx.beginPath();
-        tCtx.moveTo(0, 150);
-        tCtx.lineTo(190, 85);
-        tCtx.lineTo(410, 125);
-        tCtx.lineTo(w, 75);
-        tCtx.lineTo(w, h);
-        tCtx.lineTo(0, h);
-        tCtx.closePath();
-        tCtx.fill();
-
-        tCtx.fillStyle = '#090e17';
-        tCtx.fillRect(110, 180, 80, 45);
-        tCtx.fillRect(430, 160, 90, 50);
-
-        analyzeTerrainCanvas('RIDGE-SAMPLE');
-      });
-
-      document.getElementById('captureGpsMapsBtn').addEventListener('click', () => {
-        if (!navigator.geolocation) {
-          showToast('GPS unavailable on this browser');
-          return;
-        }
-        document.getElementById('gpsReadoutLine').textContent = 'GPS: Acquiring satellite lock...';
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const lat = pos.coords.latitude.toFixed(5);
-            const lon = pos.coords.longitude.toFixed(5);
-            document.getElementById('gpsReadoutLine').textContent = `GPS LOCKED: ${lat}N, ${lon}E (±${Math.round(pos.coords.accuracy)}m)`;
-            document.getElementById('sosCoordsField').value = `${lat}N, ${lon}E`;
-            window.open(`https://www.google.com/maps/@${lat},${lon},16z/data=!3m1!1e3`, '_blank', 'noopener');
-          },
-          () => {
-            document.getElementById('gpsReadoutLine').textContent = 'GPS: Location permission denied or indoors.';
-            showToast('Enable location permissions for GPS & Maps');
-          },
-          { enableHighAccuracy: true, timeout: 8000 }
-        );
-      });
-
-      document.getElementById('pushTerrainSnrBtn').addEventListener('click', () => {
-        document.getElementById('snrTaskDetails').value = `TERRAIN SCAN HANDOFF: ${latestTerrainReportText}`;
-        activateTab('mod-snr');
-        showToast('Terrain scan transferred to S&R Tasking');
-      });
-
-      // ====================================================================
-      // TAB 3: S&R & INGRESS
-      // ====================================================================
-      document.getElementById('smsSnrTaskBtn').addEventListener('click', () => {
-        const det = document.getElementById('snrDetachment').value;
-        const prio = document.getElementById('snrPriority').value;
-        const grid = document.getElementById('snrGridTarget').value;
-        const body = document.getElementById('snrTaskDetails').value.trim();
-        const full = `[${prio}] TASKING ${det} @ ${grid}: ${body}`;
-        pushFeed('info', `S&R TASKING → ${det}`, full);
-        const recLead = units.find(u => u.id === 'maj2') || units[0];
-        window.location.href = `sms:${recLead.phone}?body=${encodeURIComponent(full)}`;
-      });
-
-      document.getElementById('copySnrTaskBtn').addEventListener('click', () => {
-        const det = document.getElementById('snrDetachment').value;
-        const prio = document.getElementById('snrPriority').value;
-        const grid = document.getElementById('snrGridTarget').value;
-        const body = document.getElementById('snrTaskDetails').value.trim();
-        const full = `[${prio}] TASKING ${det} @ ${grid}: ${body}`;
-        const ta = document.createElement('textarea');
-        ta.value = full;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        pushFeed('info', `S&R TASKING LOGGED → ${det}`, full);
-        showToast('S&R tasking copied & logged');
-      });
-
-      document.querySelectorAll('.verdict-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const v = btn.dataset.verdict;
-          const banner = document.getElementById('clearanceBanner');
-          const badge = document.getElementById('snrHeaderBadge');
-          banner.className = 'verdict-banner';
-          if (v === 'GO') {
-            banner.classList.add('go');
-            banner.textContent = 'CLEARANCE VERDICT: GO — S&R CONFIRMED SAFE INGRESS';
-            badge.className = 'tag tag-emerald';
-            badge.textContent = 'STATUS: GO (CLEARED)';
-          } else if (v === 'NOGO') {
-            banner.classList.add('nogo');
-            banner.textContent = 'CLEARANCE VERDICT: NO-GO — HOSTILE THREAT / DO NOT ENTER';
-            badge.className = 'tag tag-crimson';
-            badge.textContent = 'STATUS: NO-GO (HOLD BACK)';
-          } else {
-            banner.textContent = 'CLEARANCE VERDICT: HOLD — AWAITING S&R CONFIRMATION';
-            badge.className = 'tag tag-amber';
-            badge.textContent = 'STATUS: HOLD / PENDING';
-          }
-          pushFeed('ack', 'S&R CLEARANCE UPDATE', banner.textContent);
-          showToast(`Clearance updated: ${v}`);
-        });
-      });
-
-      document.querySelectorAll('.chk-row').forEach(row => {
-        row.addEventListener('click', () => row.classList.toggle('done'));
-      });
-
-      // ====================================================================
-      // TAB 4: 5D & BOS INTEL (COUNTER-DECEPTION, PIRs & TASKING ELEMENTS)
-      // ====================================================================
-      let generatedGapOrdersText = '';
-
-      document.getElementById('loadSampleSourceBtn').addEventListener('click', () => {
-        document.getElementById('intelReportType').value = 'Source Report (HUMINT)';
-        document.getElementById('intelCorroboration').value = 'Single Unverified Source';
-        document.getElementById('rawIntelTextarea').value =
-          'Local village informant claims all armed fighters withdrew completely from Northern Ridge and Saddle Village last night, leaving the main valley track completely empty and safe for immediate vehicle entry.';
-        showToast('Sample Source Report loaded');
-      });
-
-      document.getElementById('loadSampleReconBtn').addEventListener('click', () => {
-        document.getElementById('intelReportType').value = 'Reconnaissance Report (RECCE)';
-        document.getElementById('intelCorroboration').value = 'Technical / Visual Confirmed';
-        document.getElementById('rawIntelTextarea').value =
-          'S&R forward optic team observed 10-14 armed personnel carrying RPG-7 and LMG moving along eastern nallah toward culvert choke point at 0410 hrs. Freshly disturbed soil noted near bridge abutment; no radio chatter intercepted.';
-        showToast('Sample Recon Report loaded');
-      });
-
-      document.getElementById('loadSampleFieldBtn').addEventListener('click', () => {
-        document.getElementById('intelReportType').value = 'Field Report (PATROL / SITREP)';
-        document.getElementById('intelCorroboration').value = 'Two Independent Sources';
-        document.getElementById('rawIntelTextarea').value =
-          'Patrol Alpha heard quadcopter drone overhead at 0245 hrs followed by two brief burst transmissions from opposite tree line. Footprints of 6-8 men tracked into dense scrub gully; heavy weapon status and flank overwatch unknown.';
-        showToast('Sample Field Report loaded');
-      });
-
-      document.getElementById('runIntelFusionBtn').addEventListener('click', () => {
-        const repType = document.getElementById('intelReportType').value;
-        const corrob = document.getElementById('intelCorroboration').value;
-        const raw = document.getElementById('rawIntelTextarea').value.trim();
-
-        if (!raw) {
-          showToast('Enter or load an intelligence report first');
-          return;
-        }
-
-        const low = raw.toLowerCase();
-        const claimsEmptyOrSafe = /(withdrew|empty|vacated|completely safe|no enemy|clear for immediate|abandoned)/.test(low);
-        const isSingleSource = corrob === 'Single Unverified Source' || repType.includes('HUMINT');
-        const hasHeavyWpn = /(rpg|lmg|hmg|mortar|sniper|ied|mine|disturbed soil|culvert)/.test(low);
-        const hasUavOrEw = /(drone|quadcopter|uav|burst|radio|jam|signal|chatter)/.test(low);
-
-        // 1. Counter-Deception & Skepticism Assessment
-        let deceptionRisk = 'MODERATE — VERIFY BEFORE COMMITTING';
-        let deceptionBadgeClass = 'tag tag-amber';
-        let deceptionBody = '';
-
-        if (claimsEmptyOrSafe && isSingleSource) {
-          deceptionRisk = 'CRITICAL DECEPTION ALERT — PROBABLE BAIT / LURE';
-          deceptionBadgeClass = 'tag tag-crimson';
-          deceptionBody = '<strong>DO NOT TAKE AT FACE VALUE:</strong> Single-source HUMINT claiming a sector is "completely empty/safe" is a classic enemy baiting tactic designed to draw forces into a pre-sighted L-shaped ambush, IED-mined track, or reverse-slope kill zone. Assume stay-behind observers and concealed firing positions remain active until physically cleared.';
-        } else if (isSingleSource) {
-          deceptionRisk = 'HIGH SKEPTICISM — UNCORROBORATED REPORT';
-          deceptionBadgeClass = 'tag tag-crimson';
-          deceptionBody = '<strong>DO NOT TAKE AT FACE VALUE:</strong> Report relies on a single uncorroborated source. High risk of planted rumor, exaggerated strength, or deliberate diversion away from the enemy\'s true main effort. Cross-check with technical/optical S&R before altering tactical posture.';
-        } else if (hasUavOrEw && !hasHeavyWpn) {
-          deceptionRisk = 'ELEVATED — POSSIBLE FEINT / SENSOR PROBE';
-          deceptionBadgeClass = 'tag tag-amber';
-          deceptionBody = '<strong>CAUTION — POTENTIAL FEINT:</strong> Enemy drone/burst activity without visible heavy weapons may be a decoy probe to make friendly forces reveal air-defense or QRT positions while the main assault element maneuvers silently on an unguarded flank.';
-        } else {
-          deceptionRisk = 'GUARDED — CORROBORATE REVERSE SLOPE';
-          deceptionBadgeClass = 'tag tag-amber';
-          deceptionBody = '<strong>VERIFY BLIND SPOTS:</strong> Even with visual/multi-source confirmation, assume enemy depth elements, mines/IEDs, and flank cut-off groups are concealed outside current sensor line-of-sight.';
-        }
-
-        const badgeEl = document.getElementById('deceptionRiskBadge');
-        badgeEl.className = deceptionBadgeClass;
-        badgeEl.textContent = deceptionRisk;
-
-        // 2. Known Enemy Intent & Most Likely COA
-        const intentSummary = claimsEmptyOrSafe
-          ? 'Suspected deception/lure operation intended to induce hasty, unguarded friendly movement along a canalized track into a prepared ambush.'
-          : hasHeavyWpn
-            ? 'Deliberate choke-point ambush and area denial using RPG/LMG direct fires combined with suspected culvert/track IED initiation.'
-            : 'Covert reconnaissance-in-force, pattern-of-life mapping via UAS/spotters, and preparation for night infiltration.';
-
-        const mlcoa = 'MLCOA: Enemy maintains concealed observation on primary approaches, triggers standoff/IED contact if friendly forces enter canalized terrain, and exfiltrates along dead-ground gullies.';
-
-        // 3. Missing Information Gaps (PIRs)
-        const pirList = [
-          '<strong>PIR-1 (Reverse-Slope & Depth):</strong> Exact strength, weapons, and disposition of any stay-behind or reserve element concealed behind the ridge crest or inside the scrub gully.',
-          '<strong>PIR-2 (Counter-Mobility / IEDs):</strong> Physical verification of culverts, bridge abutments, and narrow track funnels for command-wire/pressure IEDs or booby traps.',
-          '<strong>PIR-3 (Source Motives & Corroboration):</strong> Independent verification of informant reliability, dual-agent risk, or planted deception indicators.',
-          '<strong>PIR-4 (EW / UAS & Night Vision):</strong> Whether the enemy possesses thermal/night-vision optics, drone spotter relays, or artillery/mortar forward observers.',
-          '<strong>PIR-5 (Flank Reinforcement & Egress):</strong> Identification of enemy reinforcement lanes and withdrawal corridors on the unguarded flanks.'
-        ];
-
-        // 4. Tasking Elements Action Plan (How to Task)
-        const taskingPlan = [
-          '<strong>S&amp;R Detachments (S&amp;R Team 1 &amp; 2):</strong> Task via covert flank ingress to establish two-angle optical/thermal overwatch on the reverse slope and inspect culverts/choke points from standoff distance without silhouette exposure.',
-          '<strong>Technical / EW &amp; Drone Overwatch:</strong> Task mini-UAV/thermal sweep over dead-ground gullies and conduct passive RF direction-finding to geolocate burst transmitters and drone controllers.',
-          '<strong>Lieutenant Colonel 2 &amp; HUMINT Handlers:</strong> Cross-interrogate source timeline, test consistency against prior pattern-of-life logs, and check for coercion or enemy deception handlers.',
-          '<strong>Major 1–3 Wing Overwatch:</strong> Position Major 3 support weapons in defilade overwatch covering S&R teams while Major 1 &amp; Major 2 hold covered assault/flanking readiness outside the suspected kill zone.'
-        ];
-
-        generatedGapOrdersText = `INTEL GAP COLLECTION (${repType}): 1) S&R Team 1/2 verify reverse slope & culvert IED threat; 2) Tech/UAV sweep dead-ground gully & RF burst source; 3) Lt Col 2 corroborate source reliability; 4) Major 1-3 hold overwatch outside canalized track.`;
-
-        // 5. 5D & Reverse 5D Matrices
-        const matrix5D = {
-          detect: 'Deploy multi-angle S&R optics, thermal sensors, and passive RF scanning onto blind spots and reverse slopes.',
-          deter: 'Mask friendly main-body strength while projecting unpredictable patrol timings and active sniper overwatch.',
-          deny: 'Refuse canalized tracks/baited routes; deny enemy drone/spotter observation via strict light, noise, and RF silence.',
-          deliver: 'If contact occurs, deliver synchronized indirect fire and flank suppression onto confirmed enemy firing positions.',
-          destroy: 'Fix hostile ambush element with base-of-fire and destroy via coordinated SF flank assault cutting off egress.'
-        };
-
-        const revMatrix5D = {
-          detect: 'Enemy spotters/UAVs watching predictable tracks, skylines, and vehicle dust signatures.',
-          deter: 'Enemy using IED rumors or standoff sniper fire to stall friendly tempo and force hesitation.',
-          deny: 'Enemy attempting to canalize friendly movement into mined gullies and block high-ground observation.',
-          deliver: 'Enemy aiming to deliver sudden, concentrated RPG/LMG/IED burst fire in a pre-sighted kill zone.',
-          destroy: 'Enemy intent to isolate a lead patrol element before QRT reinforcement can link up.'
-        };
-
-        // 6. BOS Assessment
-        const bosData = {
-          intel: `Corroboration: ${corrob}. High intelligence gap on reverse-slope strength and RF/UAS control.`,
-          maneuver: 'Avoid direct frontal/track entry; maneuver strictly via masked flank high ground after S&R clearance.',
-          fireSupport: hasHeavyWpn ? 'Enemy RPG/LMG/IED threat confirmed/suspected; pre-register friendly mortar/arty on suspected crests.' : 'Keep organic heavy weapons ready in overwatch.',
-          mobility: 'Treat all culverts, bridges, and narrow defiles as potentially mined until cleared by S&R/engineers.',
-          c2: 'Enforce burst/encrypted comms discipline; verify all subordinate reports against daily challenge/authentication.',
-          css: 'Maintain forward CASEVAC readiness and QRT Alpha/Bravo on 5-minute launch notice.'
-        };
-
-        document.getElementById('intelFusionOutput').innerHTML = `
-          <div class="intel-block deception">
-            <div class="intel-block-title" style="color: #fca5a5;">1. Counter-Deception &amp; Skepticism Assessment ("Do Not Take Face Value")</div>
-            <div class="intel-block-body">${deceptionBody}</div>
-          </div>
-
-          <div class="intel-block intent">
-            <div class="intel-block-title" style="color: #fcd34d;">2. Known Enemy Intent &amp; Most Likely COA</div>
-            <div class="intel-block-body"><strong>Assessed Intent:</strong> ${intentSummary}<br/><strong>${mlcoa}</strong></div>
-          </div>
-
-          <div class="intel-block gaps">
-            <div class="intel-block-title" style="color: #c4b5fd;">3. Missing Information Gaps (Priority Intelligence Requirements / PIRs)</div>
-            <div class="intel-block-body">${pirList.map(x => `• ${x}`).join('<br/>')}</div>
-          </div>
-
-          <div class="intel-block tasking">
-            <div class="intel-block-title" style="color: #6ee7b7;">4. Tasking Elements Action Plan (How to Task &amp; Close Gaps)</div>
-            <div class="intel-block-body">${taskingPlan.map(x => `• ${x}`).join('<br/>')}</div>
-          </div>
-
-          <div class="intel-block">
-            <div class="intel-block-title" style="color: #67e8f9;">5. KM 5D &amp; Reverse 5D Matrices (Detect • Deter • Deny • Deliver • Destroy)</div>
-            <div class="matrix-2col">
-              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DETECT</div><div class="m-cell-txt">${matrix5D.detect}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DETECT</div><div class="m-cell-txt">${revMatrix5D.detect}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DETER</div><div class="m-cell-txt">${matrix5D.deter}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DETER</div><div class="m-cell-txt">${revMatrix5D.deter}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DENY</div><div class="m-cell-txt">${matrix5D.deny}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DENY</div><div class="m-cell-txt">${revMatrix5D.deny}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DELIVER</div><div class="m-cell-txt">${matrix5D.deliver}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DELIVER</div><div class="m-cell-txt">${revMatrix5D.deliver}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#6ee7b7;">5D: DESTROY</div><div class="m-cell-txt">${matrix5D.destroy}</div></div>
-              <div class="m-cell"><div class="m-cell-head" style="color:#fca5a5;">REV-5D: ENEMY DESTROY</div><div class="m-cell-txt">${revMatrix5D.destroy}</div></div>
-            </div>
-          </div>
-
-          <div class="intel-block bos">
-            <div class="intel-block-title" style="color: #67e8f9;">6. BOS (Battlefield Operating Systems) Assessment</div>
-            <div class="matrix-2col">
-              <div class="m-cell"><div class="m-cell-head">INTELLIGENCE / ISR</div><div class="m-cell-txt">${bosData.intel}</div></div>
-              <div class="m-cell"><div class="m-cell-head">MANEUVER</div><div class="m-cell-txt">${bosData.maneuver}</div></div>
-              <div class="m-cell"><div class="m-cell-head">FIRE SUPPORT</div><div class="m-cell-txt">${bosData.fireSupport}</div></div>
-              <div class="m-cell"><div class="m-cell-head">MOBILITY / COUNTER-MOB</div><div class="m-cell-txt">${bosData.mobility}</div></div>
-              <div class="m-cell"><div class="m-cell-head">COMMAND &amp; CONTROL</div><div class="m-cell-txt">${bosData.c2}</div></div>
-              <div class="m-cell"><div class="m-cell-head">COMBAT SERVICE SUPPORT</div><div class="m-cell-txt">${bosData.css}</div></div>
-            </div>
-          </div>
-        `;
-
-        pushFeed('intel', `KM 5D FUSION (${repType})`, `Deception Check: ${deceptionRisk}. PIRs & Tasking Plan generated.`);
-        showToast('Complete 6-part KM 5D & PIR analysis ready');
-      });
-
-      document.getElementById('pushGapsToSnrBtn').addEventListener('click', () => {
-        if (!generatedGapOrdersText) {
-          showToast('Run KM 5D & Gap Analysis first');
-          return;
-        }
-        document.getElementById('snrTaskDetails').value = generatedGapOrdersText;
-        pushFeed('intel', 'PIR GAP TASKINGS → S&R & OFFICERS', generatedGapOrdersText);
-        activateTab('mod-snr');
-        showToast('Gap taskings pushed to S&R Tab & logged in Officers Net');
-      });
-
       // ====================================================================
       // TAB 5: CRISIS SOS (GPS BROADCAST, ACOUSTIC MORSE & VISUAL STROBE)
       // ====================================================================
@@ -2502,7 +3011,6 @@
         window.location.href = `tel:${qrtA.phone}`;
       });
 
-      // Web Audio API Acoustic Morse SOS (... --- ...)
       let audioCtx = null;
       let morseLoop = null;
       let morseActive = false;
@@ -2545,7 +3053,6 @@
         morseLoop = setInterval(playSosOnce, 3800);
       });
 
-      // Visual Strobe
       document.getElementById('openStrobeBtn').addEventListener('click', () => {
         document.getElementById('strobeLayer').classList.add('active');
       });
